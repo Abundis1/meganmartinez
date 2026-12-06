@@ -36,9 +36,13 @@ Para publicar una URL, primero inicializar Git en la copia de trabajo, crear el 
 
 ## Flujo de Git
 
-Las ramas persistentes son `main`, `staging` y `dev`. Promover siempre en dirección `main` → `staging` → `dev`; no promover nunca directamente de `main` a `staging`. El trabajo nuevo debe partir de `dev` en ramas individuales, por ejemplo `feature/nombre`; integrar las ramas terminadas en `dev` antes de promoverlas a las siguientes etapas. Crear un worktree por rama cuando haya trabajo paralelo para aislar cambios.
+Las ramas persistentes son `main`, `dev` y `staging`. El flujo acordado para cada cambio es crear una rama de trabajo desde `dev`, integrar esa rama en `dev` y después promover `dev` a `staging`. No promover directamente de `main` a `staging`. Crear un worktree por rama cuando haya trabajo paralelo para aislar cambios.
 
 Al iniciar cada chat dedicado a agregar funcionalidades, revisar y reportar la rama actual, cambios del árbol de trabajo, ramas locales y remotas y todos los worktrees. Identificar qué ramas de funcionalidad ya se integraron en `dev` y qué ramas o worktrees parecen seguros para cerrar porque su funcionalidad ya está en el código integrado en `dev`. Nunca borrar ramas ni worktrees durante esta revisión; reportar candidatos y esperar una solicitud explícita. Si no es un repositorio Git o faltan ramas esperadas, reportarlo con claridad y no asumir su estado.
+
+Las animaciones ligadas al scroll se deben verificar con Playwright realizando desplazamientos reales tanto hacia abajo como hacia arriba. Medir posiciones de elementos o valores `transform` antes y después de desplazarse para confirmar que el movimiento responde al scroll en ambos sentidos.
+
+Después de integrar cambios en `staging`, comprobar la URL local exacta solicitada. Si el servidor muestra una versión anterior, detener y reiniciar el servidor desde el worktree de `staging` antes de verificar de nuevo; confirmar qué proceso y copia sirven esa URL.
 
 ## Contenido y seguridad
 
