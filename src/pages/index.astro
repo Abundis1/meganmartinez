@@ -40,7 +40,7 @@ const demoProjectCount = projectsData.projects.length;
                     <div class="journey-track" id="journey-track">
                         <section class="journey-scene scene-road" aria-labelledby="hero-title" data-scene="01">
                             <div class="scene-sky" aria-hidden="true"><span class="scene-sun"></span><span class="mountain mountain-far"></span><span class="mountain mountain-near"></span><span class="road-ribbon"></span><span class="sidewalk sidewalk-road"></span></div>
-                            <div class="scene-topline"><span>MM · PORTAFOLIO EN DESARROLLO</span><span>01 — LA AVENIDA</span></div>
+                            <div class="scene-topline"><span>MM · PORTAFOLIO EN DESARROLLO</span><span>01 — LA AVENIDA</span></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Activar movimiento</button>
                             <div class="hero-copy"><p class="overline"><span></span> ARTE · PAISAJE REGIOMONTANO · MAQUETA</p><h1 id="hero-title">Una obra<br />en movimiento<span>.</span></h1><p>Para curadores, coleccionistas y personas que buscan obra: descubre piezas, explora sus detalles y consulta opciones de adquisición.</p><a class="text-link" href="#obra-rio">Seguir el recorrido <span aria-hidden="true">↓</span></a></div>
                             <div class="pedestrian pedestrian-first" aria-label="Personaje caminando"><span class="person-head"></span><span class="person-body"></span><span class="person-leg leg-a"></span><span class="person-leg leg-b"></span></div>
                             <div class="truck" id="truck" aria-label="Camión que promociona una obra de MM">
@@ -98,6 +98,25 @@ const demoProjectCount = projectsData.projects.length;
             const stage = document.querySelector('#journey-stage');
             const progressFill = document.querySelector('#journey-progress-fill');
             const sceneButtons = [...document.querySelectorAll('.journey-dots button')];
+            const motionToggle = document.querySelector('#motion-toggle');
+            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+            const syncMotionToggle = () => {
+                if (!motionToggle) return;
+                motionToggle.hidden = !reducedMotion.matches;
+                if (!reducedMotion.matches) {
+                    document.body.classList.remove('motion-enabled');
+                    motionToggle.setAttribute('aria-pressed', 'false');
+                    motionToggle.textContent = 'Activar movimiento';
+                }
+            };
+            syncMotionToggle();
+            reducedMotion.addEventListener('change', syncMotionToggle);
+            motionToggle?.addEventListener('click', () => {
+                const enabled = document.body.classList.toggle('motion-enabled');
+                motionToggle.setAttribute('aria-pressed', String(enabled));
+                motionToggle.textContent = enabled ? 'Desactivar movimiento' : 'Activar movimiento';
+                requestJourneyUpdate();
+            });
             let ticking = false;
             const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
             const updateJourney = () => {
@@ -134,13 +153,13 @@ const demoProjectCount = projectsData.projects.length;
             window.addEventListener('resize', requestJourneyUpdate);
             updateJourney();
             const goToScene = (index) => {
-                if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                if (reducedMotion.matches && !document.body.classList.contains('motion-enabled')) {
                     journey.querySelectorAll('.journey-scene')[Math.max(0, Math.min(3, index))]?.scrollIntoView({ behavior: 'auto' });
                     return;
                 }
                 const travel = journey.offsetHeight - window.innerHeight;
                 const targetProgress = Math.max(0, Math.min(3, index)) / 4;
-                window.scrollTo({ top: journey.offsetTop + travel * targetProgress, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+                window.scrollTo({ top: journey.offsetTop + travel * targetProgress, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
             };
             sceneButtons.forEach((button) => button.addEventListener('click', () => goToScene(Number(button.dataset.go))));
             document.querySelectorAll('a[href="#obra-rio"], a[href="#contacto"], a[href="#prints"]').forEach((link) => link.addEventListener('click', (event) => {
