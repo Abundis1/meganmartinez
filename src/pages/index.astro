@@ -120,7 +120,7 @@ const demoProjectCount = projectsData.projects.length;
                 stage.style.setProperty('--walker-river-offset', `${sceneIndex === 1 ? -motionProgress * 60 : 0}vw`);
                 stage.style.setProperty('--walker-stairs-offset', `${sceneIndex === 2 ? motionProgress * 34 : 0}vw`);
                 stage.style.setProperty('--walker-stairs-y', `${sceneIndex === 2 ? motionProgress * 10 : 0}vh`);
-                stage.style.setProperty('--step-angle', `${sceneIndex < 3 ? Math.sin(motionProgress * Math.PI * 8) * 16 : 0}deg`);
+                stage.style.setProperty('--step-angle', `${sceneIndex < 3 ? Math.sin(motionProgress * Math.PI * 10) * 26 : 0}deg`);
                 if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
                 const active = Math.min(3, Math.floor(progress * 4));
                 sceneButtons.forEach((button, index) => {
