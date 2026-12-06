@@ -1,0 +1,39 @@
+---
+import '../../styles/global.css';
+import projectsData from '../../data-lake/silver/projects.json';
+const projects = projectsData.projects;
+const photoCount = projects.reduce((total, project) => total + project.photos.length, 0);
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="description" content="Catálogo de muestra de proyectos e imágenes ilustrativas." />
+  <title>Proyectos de muestra · Estudio Lumbre</title>
+  <style>
+    :global(body){background:#f6f4ef;color:#292b27}.catalog-shell{max-width:1320px;margin:0 auto;padding:26px clamp(18px,5vw,72px) 76px}.catalog-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dcdad2;padding-bottom:18px}.catalog-top a{font-size:12px}.catalog-eyebrow{font-size:10px;letter-spacing:.16em;color:#807c72;text-transform:uppercase}.catalog-shell h1{font:400 clamp(40px,5vw,66px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:14px 0}.catalog-intro{max-width:620px;color:#737168;font-size:13px;line-height:1.7}.catalog-note{border:1px solid #d3c7b6;background:#eee8dc;padding:13px 16px;margin:22px 0 32px;font-size:12px;line-height:1.6}.catalog-summary{display:flex;gap:22px;flex-wrap:wrap;margin:24px 0 30px}.catalog-stat{border-left:2px solid #9b8066;padding-left:12px}.catalog-stat b{font:400 25px Georgia,serif;display:block}.catalog-stat span{font-size:10px;color:#77766f}.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.project-card{background:#fffefa;border:1px solid #e2dfd6;overflow:hidden}.project-cover{display:block;width:100%;aspect-ratio:1.45;object-fit:cover;background:#e9e4d8}.project-card-body{padding:18px}.project-card h2{font:400 25px Georgia,serif;margin:0 0 8px}.project-card p{font-size:12px;line-height:1.65;color:#737168;margin:0 0 14px}.project-labels{display:flex;flex-wrap:wrap;gap:6px}.project-labels span{background:#efeee8;border-radius:999px;padding:5px 8px;font-size:9px;color:#626158}.project-card-footer{border-top:1px solid #eeece5;margin-top:14px;padding-top:12px;display:flex;justify-content:space-between;font-size:10px;color:#77766f}.mini-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:12px}.mini-grid img{width:100%;aspect-ratio:1;object-fit:cover;background:#eee;border:1px solid #eee}.catalog-foot{margin-top:34px;border-top:1px solid #dcdad2;padding-top:16px;font-size:10px;color:#77766f;display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:900px){.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.project-grid{grid-template-columns:1fr}.project-card h2{font-size:23px}.catalog-shell{padding:18px 16px 52px}.catalog-foot{display:block}.catalog-foot span{display:block;margin-top:6px}}
+  </style>
+</head>
+<body>
+  <main class="catalog-shell">
+    <header class="catalog-top"><a href="/">← Estudio Lumbre</a><a href="/">← Volver al portafolio</a></header>
+    <section><p class="catalog-eyebrow">Capa silver · catálogo ilustrativo</p><h1>Proyectos de muestra.</h1><p class="catalog-intro">Explora proyectos y sus imágenes ilustrativas. Este catálogo se genera desde los registros normalizados del datalake; todas las entradas son sintéticas y de demostración.</p></section>
+    <aside class="catalog-note"><strong>Demo pública · sin autenticación.</strong> Este conjunto no contiene datos personales ni obra original. No uses la vista como almacenamiento privado.</aside>
+    <div class="catalog-summary"><div class="catalog-stat"><b>{projects.length}</b><span>proyectos sintéticos</span></div><div class="catalog-stat"><b>{photoCount}</b><span>ilustraciones SVG de muestra</span></div><div class="catalog-stat"><b>Bronze → Silver → Gold</b><span>capas de catálogo</span></div></div>
+    <section class="project-grid" aria-label="Proyectos de muestra">
+      {projects.map((project) => <article class="project-card" id={project.id}>
+        <img class="project-cover" src={project.photos[0].asset} alt={project.photos[0].alt} loading="lazy" />
+        <div class="project-card-body"><p class="catalog-eyebrow">{project.discipline} · MUESTRA</p><h2>{project.name}</h2><p>{project.description}</p>
+          <div class="project-labels">{project.labels.slice(0, 4).map((label) => <span>{label}</span>)}</div>
+          <div class="mini-grid" aria-label={`Cuatro imágenes de ${project.name}`}>{project.photos.map((photo) => <img src={photo.asset} alt={photo.alt} loading="lazy" />)}</div>
+          <div class="project-card-footer"><span>{project.photos.length} imágenes</span><span>Solo demo</span></div>
+        </div>
+      </article>)}
+    </section>
+    <footer class="catalog-foot"><span>Estudio Lumbre · catálogo de demostración</span><span>Los archivos son SVG ilustrativos, no fotografías con licencia.</span></footer>
+  </main>
+</body>
+</html>
