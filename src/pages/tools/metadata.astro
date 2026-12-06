@@ -1,0 +1,193 @@
+---
+import '../../styles/global.css';
+---
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f6f4ef" />
+  <meta name="description" content="Herramienta local de demostración para revisar y reescribir metadatos de imágenes JPEG." />
+  <title>Documentación de imagen — Estudio Lumbre</title>
+  <style>
+    :global(body){background:#f6f4ef;color:#292b27}
+    .metadata-page{min-height:100vh;padding:24px clamp(18px,5vw,72px) 72px;max-width:1440px;margin:0 auto}
+    .meta-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dcdad2;padding-bottom:18px}
+    .meta-wordmark{font-family:Georgia,serif;font-size:15px}.meta-wordmark b{font-size:26px;color:#8d715a;font-weight:400;font-style:italic;margin-right:7px}
+    .meta-back{font-size:12px;color:#5f655a}.meta-head{padding:48px 0 28px;display:flex;justify-content:space-between;align-items:end;gap:24px}
+    .meta-kicker{font-size:10px;letter-spacing:.16em;color:#807c72;text-transform:uppercase}.meta-head h1{font:400 clamp(38px,5vw,64px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:14px 0 0}.meta-head p{max-width:410px;color:#737168;font-size:13px;line-height:1.7;margin:0}
+    .demo-notice{border:1px solid #d3c7b6;background:#eee8dc;padding:14px 16px;margin-bottom:20px;font-size:12px;line-height:1.6;color:#4f5148}.demo-notice strong{color:#292b27}
+    .meta-grid{display:grid;grid-template-columns:minmax(260px,.8fr) minmax(360px,1.2fr);gap:20px;align-items:start}
+    .meta-card{background:#fffefa;border:1px solid #e2dfd6;padding:22px}.meta-card h2{font:400 25px Georgia,serif;margin:0 0 8px}.meta-card>p{font-size:12px;line-height:1.6;color:#77766f;margin:0 0 20px}
+    .drop-zone{min-height:180px;border:1px dashed #b8b3a8;background:#f8f6f0;display:grid;place-items:center;text-align:center;padding:18px;cursor:pointer}.drop-zone:hover,.drop-zone:focus-within{border-color:#63705f;background:#f3f2eb}.drop-zone input{max-width:100%;font-size:12px}.drop-zone span{font:21px Georgia,serif;display:block;margin-bottom:7px}.drop-zone small{display:block;color:#77766f;font-size:11px;line-height:1.5;margin-top:6px}
+    .file-summary{margin:16px 0 0;display:grid;gap:8px;font-size:12px}.file-summary div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #eeece5;padding:7px 0}.file-summary dt{color:#79776f}.file-summary dd{margin:0;text-align:right;overflow-wrap:anywhere}
+    .meta-table{width:100%;border-collapse:collapse;font-size:12px}.meta-table th,.meta-table td{text-align:left;padding:10px 8px;border-bottom:1px solid #eeece5;vertical-align:top}.meta-table th{width:36%;color:#77766f;font-weight:500}.meta-empty{color:#858278;font-size:12px;line-height:1.6;padding:16px 8px}
+    .rewrite-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}.rewrite-form label{display:grid;gap:6px;font-size:11px;color:#626158}.rewrite-form input{width:100%;border:1px solid #d8d5cc;background:#fff;padding:10px 11px;font:12px Arial,sans-serif;color:#292b27}.rewrite-form .wide{grid-column:1/-1}
+    .checkbox-line{display:flex;align-items:flex-start;gap:9px;font-size:11px;line-height:1.5;color:#5f6058;margin:16px 0}.checkbox-line input{margin-top:2px;accent-color:#4f5b4b}
+    .meta-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.action-button{border:0;background:#4a5747;color:#fff;padding:12px 16px;font-size:11px;letter-spacing:.03em;cursor:pointer}.action-button:disabled{opacity:.45;cursor:not-allowed}.action-button.secondary{background:transparent;border:1px solid #bcb9af;color:#45483f}.result-note{min-height:20px;font-size:11px;color:#52604d;margin:12px 0 0}
+    .limits{font-size:11px;line-height:1.7;color:#79776f;margin:18px 0 0}.metadata-footer{margin-top:28px;border-top:1px solid #dcdad2;padding-top:16px;display:flex;justify-content:space-between;gap:20px;font-size:10px;color:#77766f}
+    @media(max-width:800px){.metadata-page{padding:18px 18px 48px}.meta-head{display:block;padding:38px 0 22px}.meta-head p{margin-top:15px}.meta-grid{grid-template-columns:1fr}.meta-card{padding:18px}.metadata-footer{display:block}.metadata-footer span{display:block;margin-top:6px}}
+    @media(max-width:440px){.rewrite-form{grid-template-columns:1fr}.rewrite-form .wide{grid-column:auto}.meta-head h1{font-size:40px}.meta-card h2{font-size:22px}}
+  </style>
+</head>
+<body>
+  <main class="metadata-page">
+    <header class="meta-top"><a class="meta-wordmark" href="/"><b>L</b> estudio lumbre</a><a class="meta-back" href="/">← Volver al portafolio</a></header>
+    <section class="meta-head"><div><p class="meta-kicker">Estudio · documentación visual</p><h1>Cuida lo que<br /><em>cuenta</em> una imagen.</h1></div><p>Revisa información técnica y de autoría, elimina metadatos existentes y escribe tus datos de derechos en un nuevo bloque XMP.</p></section>
+    <aside class="demo-notice"><strong>Prototipo local de demostración.</strong> El archivo se procesa en este navegador y no se envía al sitio. Esta ruta no tiene autenticación: no la uses con material privado en un sitio publicado. La exportación vuelve a codificar la imagen y elimina los metadatos anteriores antes de escribir los campos nuevos.</aside>
+    <div class="meta-grid">
+      <section class="meta-card" aria-labelledby="file-title"><h2 id="file-title">1. Elige una imagen</h2><p>Esta versión trabaja con archivos JPEG. Tu archivo se mantiene en la memoria local del navegador durante la sesión.</p>
+        <label class="drop-zone"><span>Selecciona una imagen</span><input id="image-file" type="file" accept="image/jpeg,.jpg,.jpeg" /><small>JPEG · recomendado hasta 20 MB<br />No se carga a ningún servidor.</small></label>
+        <dl id="file-summary" class="file-summary" hidden></dl>
+        <p class="limits">La lectura EXIF actual muestra campos comunes (cámara, fecha y presencia de GPS). No certifica autoría ni procedencia.</p>
+      </section>
+      <section class="meta-card" aria-labelledby="read-title"><h2 id="read-title">2. Información detectada</h2><p>Los campos de ubicación pueden revelar dónde se tomó una fotografía.</p><div id="metadata-output" class="meta-empty" aria-live="polite">Selecciona un JPEG para inspeccionar su metadata.</div>
+        <form id="rewrite-form" class="rewrite-form">
+          <label>Autor / creadora<input name="creator" maxlength="120" placeholder="Ejemplo: Nombre de muestra" /></label>
+          <label>Derechos de autor<input name="copyright" maxlength="180" placeholder="© 2026 · Derechos reservados" /></label>
+          <label class="wide">Aviso de uso<input name="usage" maxlength="240" placeholder="Solicita autorización antes de reutilizar" /></label>
+        </form>
+        <label class="checkbox-line"><input id="strip-metadata" type="checkbox" checked /> <span>Quitar toda la metadata original (incluidos GPS y datos de cámara) y exportar solo los campos nuevos de autoría.</span></label>
+        <div class="meta-actions"><button id="export-button" class="action-button" type="button" disabled>Reescribir y descargar JPEG</button><button id="reset-button" class="action-button secondary" type="button" disabled>Limpiar</button></div>
+        <p id="result-note" class="result-note" aria-live="polite"></p>
+      </section>
+    </div>
+    <footer class="metadata-footer"><span>Herramienta de ejemplo · procesamiento en el navegador</span><span>No sustituye almacenamiento privado ni autenticación.</span></footer>
+  </main>
+<script>
+  const input = document.querySelector('#image-file');
+  const fileSummary = document.querySelector('#file-summary');
+  const metadataOutput = document.querySelector('#metadata-output');
+  const exportButton = document.querySelector('#export-button');
+  const resetButton = document.querySelector('#reset-button');
+  const resultNote = document.querySelector('#result-note');
+  const stripMetadata = document.querySelector('#strip-metadata');
+  const form = document.querySelector('#rewrite-form');
+  let selectedFile = null;
+
+  const formatBytes = (bytes) => bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  function readExif(file) {
+    return file.arrayBuffer().then((buffer) => {
+      const view = new DataView(buffer);
+      const bytes = new Uint8Array(buffer);
+      const result = { camera: '', model: '', date: '', software: '', gps: false };
+      if (view.byteLength < 4 || view.getUint16(0) !== 0xffd8) return result;
+      let offset = 2;
+      while (offset + 4 <= view.byteLength) {
+        if (view.getUint8(offset) !== 0xff) break;
+        const marker = view.getUint8(offset + 1);
+        const length = view.getUint16(offset + 2);
+        if (length < 2 || offset + 2 + length > view.byteLength) break;
+        const start = offset + 4;
+        if (marker === 0xe1 && bytes[start] === 0x45 && bytes[start + 1] === 0x78 && bytes[start + 2] === 0x69 && bytes[start + 3] === 0x66) {
+          const tiff = start + 6;
+          const endian = view.getUint16(tiff) === 0x4949;
+          const u16 = (p) => view.getUint16(p, endian);
+          const u32 = (p) => view.getUint32(p, endian);
+          const readAscii = (entry) => {
+            const type = u16(entry + 2), count = u32(entry + 4);
+            if (type !== 2 || count < 1 || count > 4096) return '';
+            const value = count <= 4 ? entry + 8 : tiff + u32(entry + 8);
+            if (value < 0 || value + count > view.byteLength) return '';
+            return new TextDecoder().decode(bytes.slice(value, value + count)).replace(/\0+$/, '').trim();
+          };
+          const readIfd = (ifdOffset, isExif = false) => {
+            const base = tiff + ifdOffset;
+            if (base + 2 > view.byteLength) return;
+            const count = Math.min(u16(base), 256);
+            for (let i = 0; i < count; i++) {
+              const entry = base + 2 + i * 12;
+              if (entry + 12 > view.byteLength) break;
+              const tag = u16(entry);
+              if (tag === 0x010f) result.camera = readAscii(entry);
+              if (tag === 0x0110) result.model = readAscii(entry);
+              if (tag === 0x0131) result.software = readAscii(entry);
+              if (tag === 0x0132 || (isExif && tag === 0x9003)) result.date = readAscii(entry);
+              if (tag === 0x8825) result.gps = true;
+              if (tag === 0x8769) readIfd(u32(entry + 8), true);
+            }
+          };
+          try { readIfd(u32(tiff + 4)); } catch { /* malformed or unsupported EXIF */ }
+          return result;
+        }
+        if (marker === 0xda || marker === 0xd9) break;
+        offset += 2 + length;
+      }
+      return result;
+    });
+  }
+  function renderMetadata(meta) {
+    const rows = [
+      ['Fabricante', meta.camera || 'No detectado'], ['Modelo de cámara', meta.model || 'No detectado'],
+      ['Fecha EXIF', meta.date || 'No detectada'], ['Software', meta.software || 'No detectado'],
+      ['Ubicación GPS', meta.gps ? 'Sí · puede exponer la ubicación' : 'No detectada']
+    ];
+    metadataOutput.className = '';
+    metadataOutput.innerHTML = `<table class="meta-table"><tbody>${rows.map(([label, value]) => `<tr><th>${label}</th><td>${escapeHtml(value)}</td></tr>`).join('')}</tbody></table>`;
+  }
+  function escapeHtml(value) { return String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char])); }
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    resultNote.textContent = '';
+    if (!file) return;
+    if (!file.type.includes('jpeg') || file.size > 20 * 1024 * 1024) {
+      resultNote.textContent = file.size > 20 * 1024 * 1024 ? 'El archivo supera el límite de 20 MB.' : 'Formato no compatible. Selecciona un archivo JPEG.';
+      input.value = '';
+      return;
+    }
+    selectedFile = file;
+    fileSummary.hidden = false;
+    fileSummary.innerHTML = `<div><dt>Archivo</dt><dd>${escapeHtml(file.name)}</dd></div><div><dt>Tamaño</dt><dd>${formatBytes(file.size)}</dd></div><div><dt>Tipo</dt><dd>JPEG</dd></div>`;
+    metadataOutput.className = 'meta-empty';
+    metadataOutput.textContent = 'Leyendo campos EXIF localmente…';
+    renderMetadata(await readExif(file));
+    exportButton.disabled = false;
+    resetButton.disabled = false;
+  });
+  function imageToCleanJpeg(file) {
+    return new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const image = new Image();
+      image.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = image.naturalWidth; canvas.height = image.naturalHeight;
+        const context = canvas.getContext('2d');
+        if (!context) { URL.revokeObjectURL(url); reject(new Error('No fue posible preparar la imagen.')); return; }
+        context.drawImage(image, 0, 0);
+        canvas.toBlob((blob) => { URL.revokeObjectURL(url); blob ? resolve(blob) : reject(new Error('No fue posible exportar el JPEG.')); }, 'image/jpeg', .94);
+      };
+      image.onerror = () => { URL.revokeObjectURL(url); reject(new Error('El navegador no pudo decodificar la imagen.')); };
+      image.src = url;
+    });
+  }
+  function xmpSegment(blob, fields) {
+    const creator = escapeHtml(fields.creator), copyright = escapeHtml(fields.copyright), usage = escapeHtml(fields.usage);
+    const xml = `<?xpacket begin="\ufeff" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/"><dc:creator><rdf:Seq><rdf:li>${creator}</rdf:li></rdf:Seq></dc:creator><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">${copyright}</rdf:li></rdf:Alt></dc:rights><xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">${usage}</rdf:li></rdf:Alt></xmpRights:UsageTerms></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>`;
+    const header = new TextEncoder().encode('http://ns.adobe.com/xap/1.0/\0');
+    const packet = new TextEncoder().encode(xml);
+    const payloadLength = header.length + packet.length;
+    if (payloadLength + 2 > 65535) throw new Error('Los campos de metadata exceden el tamaño admitido.');
+    const segment = new Uint8Array(payloadLength + 4);
+    segment.set([0xff, 0xe1, (payloadLength + 2) >> 8, (payloadLength + 2) & 255]);
+    segment.set(header, 4); segment.set(packet, 4 + header.length);
+    return new Blob([blob.slice(0, 2), segment, blob.slice(2)], { type: 'image/jpeg' });
+  }
+  exportButton.addEventListener('click', async () => {
+    if (!selectedFile) return;
+    exportButton.disabled = true; resultNote.textContent = 'Preparando archivo local…';
+    try {
+      const source = stripMetadata.checked ? await imageToCleanJpeg(selectedFile) : selectedFile;
+      const fields = Object.fromEntries(new FormData(form).entries());
+      const output = xmpSegment(source, fields);
+      const url = URL.createObjectURL(output);
+      const anchor = document.createElement('a');
+      anchor.href = url; anchor.download = `${selectedFile.name.replace(/\.[^.]+$/, '')}-documentada.jpg`; anchor.click();
+      URL.revokeObjectURL(url);
+      resultNote.textContent = stripMetadata.checked ? 'Exportación lista: metadata original (incluido GPS) eliminada y campos de derechos nuevos escritos en XMP.' : 'Exportación lista: metadata original conservada y campos de derechos nuevos añadidos en XMP.';
+    } catch (error) { resultNote.textContent = error instanceof Error ? error.message : 'No se pudo reescribir el archivo.'; }
+    finally { exportButton.disabled = false; }
+  });
+  resetButton.addEventListener('click', () => { input.value = ''; selectedFile = null; fileSummary.hidden = true; fileSummary.replaceChildren(); metadataOutput.className = 'meta-empty'; metadataOutput.textContent = 'Selecciona un JPEG para inspeccionar su metadata.'; form.reset(); exportButton.disabled = true; resetButton.disabled = true; resultNote.textContent = ''; });
+</script>
+</body>
+</html>
