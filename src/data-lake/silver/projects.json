@@ -1,0 +1,1977 @@
+{
+  "layer": "silver",
+  "description": "Proyectos normalizados con imágenes ilustrativas y etiquetas.",
+  "projects": [
+    {
+      "id": "demo-jardin-luz",
+      "name": "Jardín de luz",
+      "discipline": "Naturaleza",
+      "description": "Proyecto de muestra sobre formas botánicas y luz de tarde.",
+      "status": "example",
+      "labels": [
+        "botánica",
+        "luz cálida",
+        "estudio",
+        "demo"
+      ],
+      "visibility": "public-demo-only",
+      "demo": true,
+      "photos": [
+        {
+          "id": "demo-jardin-luz-img-01",
+          "projectId": "demo-jardin-luz",
+          "title": "Semilla de sol",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-01.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para semilla de sol, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-01-01",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "cf23736f3e667e01763ce2c8096003bd28ad9d19f9d3cb4597b23883e0055a4e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-02",
+          "projectId": "demo-jardin-luz",
+          "title": "Hojas en pausa",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-02.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para hojas en pausa, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-02-02",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "12221e60f6b499ec6cc91e9465170c12efabbeb64316e158f5ed81bc4c8134bc"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-03",
+          "projectId": "demo-jardin-luz",
+          "title": "Verde temprano",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-03.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para verde temprano, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-03-03",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "def47387ca5e26049f5c2e6b32e25c3d69d00fa0b099debcaf7f3fe135c1915a"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-04",
+          "projectId": "demo-jardin-luz",
+          "title": "Ventana botánica",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-04.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para ventana botánica, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-04-04",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "8bf2e3db9c56339c87d8ee483e330561bbe02d0f4dfa91c6f92eac81176ae27f"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-05",
+          "projectId": "demo-jardin-luz",
+          "title": "Sombra de helecho",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-05.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para sombra de helecho, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-05-05",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "d48b79fed3887ed6b718a57561d98100dfaad194ff695b7a0d6fa6b53818ce39"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-06",
+          "projectId": "demo-jardin-luz",
+          "title": "Tallo de cobre",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-06.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para tallo de cobre, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-06-06",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "e2c3e33156ccf9c8865bfd74a0e93053170a68c29cac64aa1e715a2d17279be2"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-07",
+          "projectId": "demo-jardin-luz",
+          "title": "Un brote nuevo",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-07.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para un brote nuevo, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-07-07",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "a8a7a410bc085db44ce406cce490d6d4bf272a98434fc9272fddade95ebbaf02"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-08",
+          "projectId": "demo-jardin-luz",
+          "title": "La mesa del jardín",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-08.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para la mesa del jardín, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-08-08",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "4b0fe0a75c34e350f17e8fc6b432ad2c7464f548138f1d2e0dffda937c2a386a"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-09",
+          "projectId": "demo-jardin-luz",
+          "title": "Pétalos al viento",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-09.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para pétalos al viento, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-09-09",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "968d18a904c4fc864f02f5c883b12f47cc41a170c9bb719c833919ea0edf9b95"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-10",
+          "projectId": "demo-jardin-luz",
+          "title": "Rama de invierno",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-10.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para rama de invierno, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-10-10",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "32b0a49e099a6f86864f742a4a9cd8d32d209e9f6e93b3d4ed11fa3fb5d4a59e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-11",
+          "projectId": "demo-jardin-luz",
+          "title": "Luz entre hojas",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-11.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para luz entre hojas, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-11-11",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "6eac3e49daceabfc7c88861049ccb13a9d3d923377e9c9251bf985a0c80a7ac2"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-12",
+          "projectId": "demo-jardin-luz",
+          "title": "Cuaderno verde",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-12.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para cuaderno verde, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-12-12",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "c111872dcfd7111b18d5cbbfe0a2bbf0e72c096e10365a6d1bcdefec63f39a3b"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-13",
+          "projectId": "demo-jardin-luz",
+          "title": "Flor de sobremesa",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-13.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para flor de sobremesa, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-01-13",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "0f2c71b8dc2412a499dc748545f889e7f599fb929d5a5bd5c53ead797b72f844"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-14",
+          "projectId": "demo-jardin-luz",
+          "title": "Después de la lluvia",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-14.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para después de la lluvia, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-02-14",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "e1e2d863c9da46f0884475734d677216d65186d960a12a9373ec9b10a88eea72"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-15",
+          "projectId": "demo-jardin-luz",
+          "title": "Maceta azul",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-15.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para maceta azul, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-03-15",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "356e1cc7f557ce1f2e74694c98b2a05919bbbe9268179bc9e92acbdb539aefb9"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-16",
+          "projectId": "demo-jardin-luz",
+          "title": "Ritmo vegetal",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-16.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para ritmo vegetal, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-04-16",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "3fcde0c2b485fbb4af6767c272bfc2148fafd8b2115dc9473733871ec15cb047"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-17",
+          "projectId": "demo-jardin-luz",
+          "title": "El último rayo",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-17.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para el último rayo, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-05-17",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "dfc128a326c66ed43f24b5aac8f7d782cf329fec60622e58c3ca5538b22a5253"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-18",
+          "projectId": "demo-jardin-luz",
+          "title": "Herbario imaginado",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-18.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para herbario imaginado, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-06-18",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "d42b85dd9d378f1be4052278dd6ed415cb079bf31772514f0a8fdd96be9b680c"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-19",
+          "projectId": "demo-jardin-luz",
+          "title": "Jardín pequeño",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-19.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para jardín pequeño, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-07-19",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "512c3bf0fd4bf38277891b51a5f1b6f76363e22ee29aa3c33b1c4ab5e838fb46"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-jardin-luz-img-20",
+          "projectId": "demo-jardin-luz",
+          "title": "Calma silvestre",
+          "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-20.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para calma silvestre, no es una fotografía real.",
+          "labels": [
+            "botánica",
+            "luz cálida",
+            "estudio",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-08-20",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "ae0901a4ab0831994d3540495cbd317183e78821975b3e5a6ac2030add4cc21d"
+          },
+          "demo": true
+        }
+      ]
+    },
+    {
+      "id": "demo-costa-papel",
+      "name": "Costa de papel",
+      "discipline": "Paisaje",
+      "description": "Proyecto de muestra con horizontes, agua y formas costeras inventadas.",
+      "status": "example",
+      "labels": [
+        "paisaje",
+        "horizonte",
+        "agua",
+        "demo"
+      ],
+      "visibility": "public-demo-only",
+      "demo": true,
+      "photos": [
+        {
+          "id": "demo-costa-papel-img-01",
+          "projectId": "demo-costa-papel",
+          "title": "Orilla quieta",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-01.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para orilla quieta, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-01-01",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "7ea58fa826100d5be495597f25812531166632e71cc75da0997d751b26dbc9e9"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-02",
+          "projectId": "demo-costa-papel",
+          "title": "Marea de cobre",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-02.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para marea de cobre, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-02-02",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "2b463fa53a5eaaa698421f45c8b3bc89190c00daef382c2f62ef562fd27275fc"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-03",
+          "projectId": "demo-costa-papel",
+          "title": "Isla mínima",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-03.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para isla mínima, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-03-03",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "7930fe49ac3d2ab9222466c5d4f3c2d7e7333cbbfe11fcaba4593a787bcdc258"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-04",
+          "projectId": "demo-costa-papel",
+          "title": "Línea del mar",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-04.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para línea del mar, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-04-04",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "4720bf4e5d6ff759866c1437bf92a82a54727ccc895738c2d96e20519c39ae01"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-05",
+          "projectId": "demo-costa-papel",
+          "title": "Arena clara",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-05.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para arena clara, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-05-05",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "e70160ae1bf753bb9dfc669e7454b32ac8a3117f8d7711b89f3e7b9ade57cde7"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-06",
+          "projectId": "demo-costa-papel",
+          "title": "Nube costera",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-06.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para nube costera, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-06-06",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "ef1cd266ad6283ed00c5c20aae433fa2ab2004bff9205a74630e4c31813a1c07"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-07",
+          "projectId": "demo-costa-papel",
+          "title": "Barca de papel",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-07.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para barca de papel, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-07-07",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "87f8139e88460b03de00122c728c85f1138a6b2b884a863f0f7e3f5ee9c0fcb9"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-08",
+          "projectId": "demo-costa-papel",
+          "title": "Agua de invierno",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-08.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para agua de invierno, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-08-08",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "d5d46f4a4969bc1e84e0dc02b5c85b0f8ae324816d5a7e8a22c92ffceeb2aeb8"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-09",
+          "projectId": "demo-costa-papel",
+          "title": "La bahía lenta",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-09.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para la bahía lenta, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-09-09",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "2a12917ebdace7be7df58fd1b2493c53dc556df0244b92bcf4d980464bcb0ef1"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-10",
+          "projectId": "demo-costa-papel",
+          "title": "Sal y cielo",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-10.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para sal y cielo, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-10-10",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "f7e531b9a6b5229b49e9b6490ab3ead1dc5be4c1931b0aa48663db815e75d847"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-11",
+          "projectId": "demo-costa-papel",
+          "title": "Piedras tibias",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-11.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para piedras tibias, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-11-11",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "712465f3f2250e7b478a1ae2ae60245afb92b89ded35471b2911e3cf60420400"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-12",
+          "projectId": "demo-costa-papel",
+          "title": "Viento del este",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-12.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para viento del este, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-12-12",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "04b3f3b795f6c5b34940434ac813cbf5e07ed727332019f2525ccfbb163eb7dd"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-13",
+          "projectId": "demo-costa-papel",
+          "title": "Azul profundo",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-13.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para azul profundo, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-01-13",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "9d9ee9b354cc707b2abbaf8c9e842cf088b8e32a4cae71e9b8318a78843a1b44"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-14",
+          "projectId": "demo-costa-papel",
+          "title": "Duna abierta",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-14.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para duna abierta, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-02-14",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "4a34e8c305bd725e355962145d07aa5f1e182bd56030cb7ebad1b97b7a4994d6"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-15",
+          "projectId": "demo-costa-papel",
+          "title": "Eco de marea",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-15.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para eco de marea, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-03-15",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "3391ab2c7c7a0dc434e857725b7a5f9fbf50b7fc3343fbc476887874f062008e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-16",
+          "projectId": "demo-costa-papel",
+          "title": "Costa sin mapa",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-16.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para costa sin mapa, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-04-16",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "c4c8362e7f4a6f138823edea36fc60ed660e2ceb893edfef79cbf0e44d0221f9"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-17",
+          "projectId": "demo-costa-papel",
+          "title": "Espuma breve",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-17.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para espuma breve, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-05-17",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "043d466cd09241334020bf23585fa306174edcd3bace7c49596373499326137e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-18",
+          "projectId": "demo-costa-papel",
+          "title": "Última luz marina",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-18.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para última luz marina, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-06-18",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "b3aae259d7a5e5d9dcb6467cc981a24a6c6b907ee0688769629ca5d1edd1febe"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-19",
+          "projectId": "demo-costa-papel",
+          "title": "Horizonte suave",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-19.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para horizonte suave, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-07-19",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "8fa6206cd83cc74c81c7907ac266c32c849a2da2820e6cf9731f2c5aba5b2663"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-costa-papel-img-20",
+          "projectId": "demo-costa-papel",
+          "title": "Pequeño archipiélago",
+          "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-20.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para pequeño archipiélago, no es una fotografía real.",
+          "labels": [
+            "paisaje",
+            "horizonte",
+            "agua",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-08-20",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "6916104fdbad527e6c7e66ead95b9330f6a24f74646a8f228d00c1ccb0a12233"
+          },
+          "demo": true
+        }
+      ]
+    },
+    {
+      "id": "demo-casa-silenciosa",
+      "name": "Casa silenciosa",
+      "discipline": "Arquitectura",
+      "description": "Proyecto de muestra de interiores y arquitectura ilustrados.",
+      "status": "example",
+      "labels": [
+        "arquitectura",
+        "interiores",
+        "geometría",
+        "demo"
+      ],
+      "visibility": "public-demo-only",
+      "demo": true,
+      "photos": [
+        {
+          "id": "demo-casa-silenciosa-img-01",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Patio en calma",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-01.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para patio en calma, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-01-01",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "eb498be674c2324e09da0b1a3e69eead94fc48789878caa50e645c1cb9711d6e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-02",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Arco de mañana",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-02.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para arco de mañana, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-02-02",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "614edfbb345e92bd6f46868dc5b2fa38e30e055812b84bd28fb59075e0bce7aa"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-03",
+          "projectId": "demo-casa-silenciosa",
+          "title": "La casa abierta",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-03.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para la casa abierta, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-03-03",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "cd5c52a6ac5714ceb626bfc9ff859cdc9a5c160ff167103d8850dad702c5a90b"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-04",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Ventana al sur",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-04.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para ventana al sur, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-04-04",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "6b78e7ca4a6c8be3e09743c99b464a360ae26bdae0e2dc5e28649d33956d42de"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-05",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Escalera lenta",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-05.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para escalera lenta, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-01"
+          ],
+          "captureDate": "2025-05-05",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "388df6e2ab8c7e4b286f5f0ea56b908f758e417d902d970553449960080466e9"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-06",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Muro de arcilla",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-06.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para muro de arcilla, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-06-06",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "305dff1fc05f7ffdb9c15806733bfa045cbad2eab853e3a0399d76ca7b322438"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-07",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Cuarto de luz",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-07.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para cuarto de luz, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-07-07",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "e320801e17a4db31624e7119e63b509c81eeb1956f5f1c0af893185cbc696c62"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-08",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Persiana verde",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-08.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para persiana verde, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-08-08",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "d231acb3d97b5b0f1c0a4fece746349824cd3158cc42fa4cdad75d7d96c186fa"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-09",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Pasillo largo",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-09.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para pasillo largo, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-09-09",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "81c9c93da54da9bb1146e1aaeaad43c803fb017acdfe07d429a024cb2ba3d0b2"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-10",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Techo de verano",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-10.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para techo de verano, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-02"
+          ],
+          "captureDate": "2025-10-10",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "6ee08bc3dcb973f26df357305a7ad3f133575f4230ca4abde3ae67eb573fa865"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-11",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Banco de entrada",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-11.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para banco de entrada, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-11-11",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "717ea4de9826ded730d314f69a42b1a428dd86d3c0b62fc2a49fb1b2d63d6e38"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-12",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Puerta entreabierta",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-12.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para puerta entreabierta, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-12-12",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "193635d564f653b0a09d9e91ecfed2a57aeb04ea93c0e21c984180e02fb58a5e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-13",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Luz cenital",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-13.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para luz cenital, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-01-13",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "3a09be4022910b5793b25a8a49c0283ce63fa595a69748b6857466386fa8cd95"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-14",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Sala vacía",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-14.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para sala vacía, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-02-14",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "d1399186c99bc1f96113bd52ebb2f1fe8e3d44cc926bdb5e1c8b97b806ba585e"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-15",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Umbral cálido",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-15.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para umbral cálido, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-03"
+          ],
+          "captureDate": "2025-03-15",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "63c651030e8926a423900becde4ef2f1a686261f3ce9a6e0074acd1664463109"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-16",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Rincón de lectura",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-16.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para rincón de lectura, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-04-16",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "f99720dfc23bb25d22b832e2a9047281a9d5e185ddcfd07c90319336054fd179"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-17",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Paredes tranquilas",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-17.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para paredes tranquilas, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-05-17",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "9bb12e319a6eb69a8e4cc5952de8a0a4d6f29e28ed43c822ac7e5320bcea0887"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-18",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Plano doméstico",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-18.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para plano doméstico, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-06-18",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "6a09a29bd585444ccb6917c2884fb19684abd0ea75169386906709ce51b707a5"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-19",
+          "projectId": "demo-casa-silenciosa",
+          "title": "Casa entre árboles",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-19.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para casa entre árboles, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-07-19",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "7e3dc3658908acb3aa593e56fd902cb8119701d0865a3893ecca390e84f9496f"
+          },
+          "demo": true
+        },
+        {
+          "id": "demo-casa-silenciosa-img-20",
+          "projectId": "demo-casa-silenciosa",
+          "title": "La última habitación",
+          "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-20.svg",
+          "mediaType": "image/svg+xml",
+          "kind": "illustration-demo",
+          "alt": "Ilustración vectorial de ejemplo para la última habitación, no es una fotografía real.",
+          "labels": [
+            "arquitectura",
+            "interiores",
+            "geometría",
+            "demo",
+            "ilustración-svg",
+            "contenido-sintético",
+            "colección-04"
+          ],
+          "captureDate": "2025-08-20",
+          "dimensions": {
+            "width": 400,
+            "height": 500
+          },
+          "rights": {
+            "status": "project-authored-demo-asset",
+            "realPhoto": false
+          },
+          "integrity": {
+            "algorithm": "SHA-256",
+            "digest": "0b3cf7c1a32b9d113a5c5fd3a5ed81723c02cfc722602a8145fd795529ca6924"
+          },
+          "demo": true
+        }
+      ]
+    }
+  ]
+}
