@@ -1,0 +1,133 @@
+---
+import '../styles/global.css';
+
+const title = 'Registro de procedencia visual';
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Herramienta de demostración para revisar metadatos y huellas locales de una imagen." />
+    <title>{title} · Estudio Lumbre</title>
+  </head>
+  <body>
+    <main class="provenance-shell">
+      <a class="back-link" href="/">← Volver al portafolio</a>
+      <header class="page-heading">
+        <p class="kicker">ESTUDIO LUMBRE · HERRAMIENTAS DOCUMENTALES</p>
+        <h1>{title}<span>.</span></h1>
+        <p class="intro">Revisa una imagen, registra sus datos técnicos y crea huellas para compararla con tus propios archivos.</p>
+      </header>
+      <div class="privacy-note"><span aria-hidden="true">◉</span><div><strong>Procesamiento local de demostración</strong><p>El archivo se analiza en este navegador y no se envía a ningún servicio. No uses esta página como archivo privado o sistema de autenticación.</p></div></div>
+      <section class="workspace" aria-label="Análisis de imagen">
+        <label class="dropzone" for="image-file"><span class="upload-mark" aria-hidden="true">＋</span><strong>Elige una imagen</strong><span>JPEG, PNG, WebP o GIF · el procesamiento ocurre aquí</span><input id="image-file" type="file" accept="image/*" /></label>
+        <div id="result" class="result" hidden aria-live="polite"></div>
+      </section>
+      <section class="limits"><p class="kicker">QUÉ SIGNIFICA ESTA HUELLA</p><h2>Una pista documental, no una prueba de plagio.</h2><p>SHA-256 identifica el archivo exacto. El hash perceptual ayuda a encontrar imágenes visualmente parecidas cuando hubo cambios sencillos, pero puede fallar con recortes, edición o compresión. Ninguna huella demuestra autoría ni descubre por sí sola copias en toda la web.</p></section>
+      <section class="research"><div><p class="kicker">BÚSQUEDA INVERSA</p><h2>Posible integración futura</h2><p>TinEye MatchEngine ofrece búsquedas en una colección privada; para buscar necesita que se añadan imágenes al servicio, que se guardan en sus servidores. Eso requiere revisar privacidad, costos y consentimiento antes de enviar originales.</p></div><a href="https://services.tineye.com/MatchEngine" target="_blank" rel="noreferrer">Consultar proveedor ↗</a></section>
+      <footer>Prototipo local · Contenido de demostración · No sustituye autenticación ni asesoría legal</footer>
+    </main>
+    <script>
+      const input = document.querySelector('#image-file');
+      const result = document.querySelector('#result');
+      const formatBytes = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
+      const hex = (buffer) => [...new Uint8Array(buffer)].map((n) => n.toString(16).padStart(2, '0')).join('');
+      function readJpegExif(buffer) {
+        const v = new DataView(buffer);
+        const str = (start, len) => String.fromCharCode(...new Uint8Array(buffer, start, len));
+        if (v.byteLength < 4 || v.getUint16(0) !== 0xffd8) return { supported: false };
+        let pos = 2;
+        while (pos + 4 < v.byteLength) {
+          if (v.getUint8(pos) !== 0xff) break;
+          const marker = v.getUint8(pos + 1);
+          const len = v.getUint16(pos + 2);
+          if (len < 2 || pos + 2 + len > v.byteLength) break;
+          const start = pos + 4;
+          if (marker === 0xe1 && len >= 8 && str(start, 6) === 'Exif\0\0') {
+            const tiff = start + 6;
+            const endian = str(tiff, 2);
+            const little = endian === 'II';
+            if (!little && endian !== 'MM') return { supported: true };
+            const u16 = (p) => v.getUint16(p, little);
+            const u32 = (p) => v.getUint32(p, little);
+            if (u16(tiff + 2) !== 42) return { supported: true };
+            const ifd = tiff + u32(tiff + 4);
+            const values = {};
+            let gps = false;
+            const readIfd = (at) => {
+              if (at + 2 > v.byteLength) return;
+              const count = Math.min(u16(at), 256);
+              for (let i = 0; i < count; i++) {
+                const e = at + 2 + i * 12;
+                if (e + 12 > v.byteLength) break;
+                const tag = u16(e), type = u16(e + 2), n = u32(e + 4);
+                if (tag === 0x8825) gps = true;
+                if (![0x010f, 0x0110, 0x0132, 0x9003].includes(tag) || type !== 2 || n < 1 || n > 256) continue;
+                const ptr = n <= 4 ? e + 8 : tiff + u32(e + 8);
+                if (ptr + n > v.byteLength) continue;
+                const val = str(ptr, n).replace(/\0/g, '').trim();
+                if (tag === 0x010f) values['Fabricante'] = val;
+                if (tag === 0x0110) values['Modelo'] = val;
+                if (tag === 0x0132) values['Fecha EXIF'] = val;
+                if (tag === 0x9003) values['Fecha de captura'] = val;
+              }
+            };
+            readIfd(ifd);
+            const exifEntry = (() => { const count = u16(ifd); for (let i = 0; i < count; i++) { const e = ifd + 2 + i * 12; if (u16(e) === 0x8769) return tiff + u32(e + 8); } return 0; })();
+            if (exifEntry) readIfd(exifEntry);
+            return { supported: true, values, gps };
+          }
+          if (marker === 0xda || marker === 0xd9) break;
+          pos += 2 + len;
+        }
+        return { supported: true, values: {}, gps: false };
+      }
+      async function perceptualHash(file) {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = 9; canvas.height = 8;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(bitmap, 0, 0, 9, 8); bitmap.close();
+        const pixels = ctx.getImageData(0, 0, 9, 8).data;
+        let bits = 0n;
+        for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
+          const gray = (i) => 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+          if (gray((y * 9 + x) * 4) > gray((y * 9 + x + 1) * 4)) bits |= 1n << BigInt(y * 8 + x);
+        }
+        return bits.toString(16).padStart(16, '0');
+      }
+      const row = (label, value) => `<div class="data-row"><dt>${label}</dt><dd>${value}</dd></div>`;
+      input.addEventListener('change', async () => {
+        const file = input.files?.[0];
+        if (!file) return;
+        result.hidden = false;
+        result.innerHTML = '<p class="loading">Calculando huellas en el navegador…</p>';
+        try {
+          const bytes = await file.arrayBuffer();
+          const sha = hex(await crypto.subtle.digest('SHA-256', bytes));
+          const pHash = await perceptualHash(file);
+          const bitmap = await createImageBitmap(file);
+          const exif = readJpegExif(bytes);
+          const info = {
+            'Nombre del archivo': file.name,
+            'Tipo MIME': file.type || 'No identificado',
+            'Tamaño': formatBytes(file.size),
+            'Dimensiones': `${bitmap.width} × ${bitmap.height} px`,
+            'Última modificación local': new Date(file.lastModified).toLocaleString('es-MX'),
+          };
+          bitmap.close();
+          if (exif.values) Object.assign(info, exif.values);
+          const metadataRows = Object.entries(info).map(([k, v]) => row(k, v)).join('');
+          result.innerHTML = `<div class="result-head"><div><p class="kicker">REGISTRO LOCAL</p><h2>Huella de la imagen</h2></div><button type="button" id="clear">Limpiar</button></div><dl>${metadataRows}</dl><p class="gps-flag">${exif.gps ? '⚑ El JPEG contiene un bloque EXIF de GPS. No se muestran las coordenadas.' : '✓ No se detectó bloque EXIF de GPS en los metadatos JPEG revisados.'}</p><div class="hash-block"><span>SHA-256 · archivo exacto</span><code>${sha}</code></div><div class="hash-block"><span>dHash · similitud visual aproximada</span><code>${pHash}</code></div><p class="format-note">${exif.supported ? 'El lector EXIF está limitado a campos comunes en archivos JPEG.' : 'La lectura EXIF solo está habilitada para JPEG; otras propiedades mostradas provienen del archivo local.'}</p>`;
+          document.querySelector('#clear').addEventListener('click', () => { input.value = ''; result.hidden = true; result.innerHTML = ''; });
+        } catch (error) {
+          result.innerHTML = '<p class="error">No se pudo analizar esta imagen. Intenta con otro archivo en un navegador compatible con Web Crypto.</p>';
+        }
+      });
+    </script>
+    <style>
+      :global(body){margin:0;background:#f6f4ef;color:#292b27;font-family:'DM Sans',sans-serif}.provenance-shell{max-width:1080px;margin:auto;padding:34px 6vw 70px}.back-link{font-size:13px;color:#6c7067}.page-heading{max-width:720px;padding:65px 0 34px}.kicker{font-size:10px;letter-spacing:.16em;color:#817b6e;font-weight:700}.page-heading h1{font:400 clamp(42px,7vw,76px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:17px 0}.page-heading h1 span{color:#a27f62}.intro{max-width:620px;color:#74736b;font-size:16px;line-height:1.7}.privacy-note{display:flex;gap:14px;align-items:flex-start;padding:19px 22px;background:#e9e7df;border-left:3px solid #71806a;margin-bottom:25px}.privacy-note>span{font-size:20px;color:#71806a}.privacy-note p{margin:5px 0 0;color:#6c7067;font-size:13px;line-height:1.55}.workspace{display:grid;grid-template-columns:minmax(250px,.72fr) 1.28fr;gap:22px;align-items:start}.dropzone{display:grid;justify-items:start;gap:11px;padding:28px;border:1px dashed #aaa69b;background:#f2f0e9;cursor:pointer;min-height:170px;align-content:center}.dropzone:hover{border-color:#7a856f;background:#edeee7}.dropzone strong{font:400 23px 'Playfair Display',Georgia,serif}.dropzone>span:last-of-type{font-size:12px;color:#77766f;line-height:1.5}.dropzone input{font-size:12px;max-width:100%}.upload-mark{font-size:26px;color:#8c715b}.result{background:#fffefa;border:1px solid #e1ded5;padding:24px;min-width:0}.result-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.result-head h2,.limits h2,.research h2{font:400 27px 'Playfair Display',Georgia,serif;margin:8px 0 17px}.result-head button{border:1px solid #c8c4b9;background:transparent;padding:8px 13px;cursor:pointer}.data-row{display:grid;grid-template-columns:minmax(120px,.65fr) 1fr;gap:13px;padding:10px 0;border-top:1px solid #ece9e1;font-size:12px}.data-row dt{color:#77766f}.data-row dd{margin:0;overflow-wrap:anywhere}.gps-flag,.format-note{font-size:11px;color:#6e7568;line-height:1.6}.hash-block{margin-top:14px;padding:14px;background:#f0eee7;display:grid;gap:9px}.hash-block span{font-size:10px;letter-spacing:.06em;color:#6e7168;text-transform:uppercase}.hash-block code{font-size:11px;overflow-wrap:anywhere;color:#4c5947}.limits{padding:55px 0 42px;max-width:770px}.limits h2,.research h2{margin-bottom:12px}.limits>p:last-child,.research>div>p:last-child{color:#717169;line-height:1.75;font-size:13px}.research{padding:25px 0;border-top:1px solid #dcdad2;display:flex;justify-content:space-between;align-items:end;gap:25px}.research a{white-space:nowrap;border-bottom:1px solid #9f8a71;padding-bottom:7px;font-size:12px}footer{border-top:1px solid #dcdad2;padding-top:18px;font-size:10px;color:#7f7b72}@media(max-width:720px){.provenance-shell{padding:22px 6vw 48px}.page-heading{padding:45px 0 25px}.workspace{grid-template-columns:1fr}.dropzone{min-height:130px}.research{align-items:flex-start;flex-direction:column}.result{padding:18px}.data-row{grid-template-columns:1fr;gap:4px}}
+    </style>
+  </body>
+</html>

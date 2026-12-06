@@ -1,0 +1,546 @@
+{
+  "layer": "bronze",
+  "description": "Ingesta sintética sin datos EXIF reales.",
+  "records": [
+    {
+      "sourceId": "demo-jardin-luz-img-01",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-01.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "cf23736f3e667e01763ce2c8096003bd28ad9d19f9d3cb4597b23883e0055a4e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-02",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-02.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "12221e60f6b499ec6cc91e9465170c12efabbeb64316e158f5ed81bc4c8134bc",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-03",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-03.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "def47387ca5e26049f5c2e6b32e25c3d69d00fa0b099debcaf7f3fe135c1915a",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-04",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-04.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "8bf2e3db9c56339c87d8ee483e330561bbe02d0f4dfa91c6f92eac81176ae27f",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-05",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-05.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "d48b79fed3887ed6b718a57561d98100dfaad194ff695b7a0d6fa6b53818ce39",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-06",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-06.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "e2c3e33156ccf9c8865bfd74a0e93053170a68c29cac64aa1e715a2d17279be2",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-07",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-07.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "a8a7a410bc085db44ce406cce490d6d4bf272a98434fc9272fddade95ebbaf02",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-08",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-08.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "4b0fe0a75c34e350f17e8fc6b432ad2c7464f548138f1d2e0dffda937c2a386a",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-09",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-09.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "968d18a904c4fc864f02f5c883b12f47cc41a170c9bb719c833919ea0edf9b95",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-10",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-10.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "32b0a49e099a6f86864f742a4a9cd8d32d209e9f6e93b3d4ed11fa3fb5d4a59e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-11",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-11.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "6eac3e49daceabfc7c88861049ccb13a9d3d923377e9c9251bf985a0c80a7ac2",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-12",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-12.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "c111872dcfd7111b18d5cbbfe0a2bbf0e72c096e10365a6d1bcdefec63f39a3b",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-13",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-13.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "0f2c71b8dc2412a499dc748545f889e7f599fb929d5a5bd5c53ead797b72f844",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-14",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-14.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "e1e2d863c9da46f0884475734d677216d65186d960a12a9373ec9b10a88eea72",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-15",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-15.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "356e1cc7f557ce1f2e74694c98b2a05919bbbe9268179bc9e92acbdb539aefb9",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-16",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-16.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "3fcde0c2b485fbb4af6767c272bfc2148fafd8b2115dc9473733871ec15cb047",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-17",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-17.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "dfc128a326c66ed43f24b5aac8f7d782cf329fec60622e58c3ca5538b22a5253",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-18",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-18.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "d42b85dd9d378f1be4052278dd6ed415cb079bf31772514f0a8fdd96be9b680c",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-19",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-19.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "512c3bf0fd4bf38277891b51a5f1b6f76363e22ee29aa3c33b1c4ab5e838fb46",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-jardin-luz-img-20",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-jardin-luz/demo-jardin-luz-img-20.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "ae0901a4ab0831994d3540495cbd317183e78821975b3e5a6ac2030add4cc21d",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-01",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-01.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "7ea58fa826100d5be495597f25812531166632e71cc75da0997d751b26dbc9e9",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-02",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-02.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "2b463fa53a5eaaa698421f45c8b3bc89190c00daef382c2f62ef562fd27275fc",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-03",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-03.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "7930fe49ac3d2ab9222466c5d4f3c2d7e7333cbbfe11fcaba4593a787bcdc258",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-04",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-04.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "4720bf4e5d6ff759866c1437bf92a82a54727ccc895738c2d96e20519c39ae01",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-05",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-05.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "e70160ae1bf753bb9dfc669e7454b32ac8a3117f8d7711b89f3e7b9ade57cde7",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-06",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-06.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "ef1cd266ad6283ed00c5c20aae433fa2ab2004bff9205a74630e4c31813a1c07",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-07",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-07.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "87f8139e88460b03de00122c728c85f1138a6b2b884a863f0f7e3f5ee9c0fcb9",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-08",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-08.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "d5d46f4a4969bc1e84e0dc02b5c85b0f8ae324816d5a7e8a22c92ffceeb2aeb8",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-09",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-09.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "2a12917ebdace7be7df58fd1b2493c53dc556df0244b92bcf4d980464bcb0ef1",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-10",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-10.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "f7e531b9a6b5229b49e9b6490ab3ead1dc5be4c1931b0aa48663db815e75d847",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-11",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-11.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "712465f3f2250e7b478a1ae2ae60245afb92b89ded35471b2911e3cf60420400",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-12",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-12.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "04b3f3b795f6c5b34940434ac813cbf5e07ed727332019f2525ccfbb163eb7dd",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-13",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-13.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "9d9ee9b354cc707b2abbaf8c9e842cf088b8e32a4cae71e9b8318a78843a1b44",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-14",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-14.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "4a34e8c305bd725e355962145d07aa5f1e182bd56030cb7ebad1b97b7a4994d6",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-15",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-15.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "3391ab2c7c7a0dc434e857725b7a5f9fbf50b7fc3343fbc476887874f062008e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-16",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-16.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "c4c8362e7f4a6f138823edea36fc60ed660e2ceb893edfef79cbf0e44d0221f9",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-17",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-17.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "043d466cd09241334020bf23585fa306174edcd3bace7c49596373499326137e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-18",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-18.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "b3aae259d7a5e5d9dcb6467cc981a24a6c6b907ee0688769629ca5d1edd1febe",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-19",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-19.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "8fa6206cd83cc74c81c7907ac266c32c849a2da2820e6cf9731f2c5aba5b2663",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-costa-papel-img-20",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-costa-papel/demo-costa-papel-img-20.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "6916104fdbad527e6c7e66ead95b9330f6a24f74646a8f228d00c1ccb0a12233",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-01",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-01.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "eb498be674c2324e09da0b1a3e69eead94fc48789878caa50e645c1cb9711d6e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-02",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-02.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "614edfbb345e92bd6f46868dc5b2fa38e30e055812b84bd28fb59075e0bce7aa",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-03",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-03.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "cd5c52a6ac5714ceb626bfc9ff859cdc9a5c160ff167103d8850dad702c5a90b",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-04",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-04.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "6b78e7ca4a6c8be3e09743c99b464a360ae26bdae0e2dc5e28649d33956d42de",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-05",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-05.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "388df6e2ab8c7e4b286f5f0ea56b908f758e417d902d970553449960080466e9",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-06",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-06.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "305dff1fc05f7ffdb9c15806733bfa045cbad2eab853e3a0399d76ca7b322438",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-07",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-07.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "e320801e17a4db31624e7119e63b509c81eeb1956f5f1c0af893185cbc696c62",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-08",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-08.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "d231acb3d97b5b0f1c0a4fece746349824cd3158cc42fa4cdad75d7d96c186fa",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-09",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-09.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "81c9c93da54da9bb1146e1aaeaad43c803fb017acdfe07d429a024cb2ba3d0b2",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-10",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-10.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "6ee08bc3dcb973f26df357305a7ad3f133575f4230ca4abde3ae67eb573fa865",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-11",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-11.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "717ea4de9826ded730d314f69a42b1a428dd86d3c0b62fc2a49fb1b2d63d6e38",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-12",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-12.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "193635d564f653b0a09d9e91ecfed2a57aeb04ea93c0e21c984180e02fb58a5e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-13",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-13.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "3a09be4022910b5793b25a8a49c0283ce63fa595a69748b6857466386fa8cd95",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-14",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-14.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "d1399186c99bc1f96113bd52ebb2f1fe8e3d44cc926bdb5e1c8b97b806ba585e",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-15",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-15.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "63c651030e8926a423900becde4ef2f1a686261f3ce9a6e0074acd1664463109",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-16",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-16.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "f99720dfc23bb25d22b832e2a9047281a9d5e185ddcfd07c90319336054fd179",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-17",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-17.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "9bb12e319a6eb69a8e4cc5952de8a0a4d6f29e28ed43c822ac7e5320bcea0887",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-18",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-18.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "6a09a29bd585444ccb6917c2884fb19684abd0ea75169386906709ce51b707a5",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-19",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-19.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "7e3dc3658908acb3aa593e56fd902cb8119701d0865a3893ecca390e84f9496f",
+      "demo": true
+    },
+    {
+      "sourceId": "demo-casa-silenciosa-img-20",
+      "sourceLayer": "synthetic-demo-ingest",
+      "ingestedAt": "2026-12-05T00:00:00Z",
+      "asset": "/images/data-lake/demo-casa-silenciosa/demo-casa-silenciosa-img-20.svg",
+      "mediaType": "image/svg+xml",
+      "sha256": "0b3cf7c1a32b9d113a5c5fd3a5ed81723c02cfc722602a8145fd795529ca6924",
+      "demo": true
+    }
+  ]
+}
