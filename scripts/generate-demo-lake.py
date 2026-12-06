@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]
 LAKE = ROOT / 'src' / 'data-lake'
 PROJECTS = [
  {'id':'demo-jardin-luz','name':'Jardín de luz','discipline':'Naturaleza','description':'Proyecto de muestra sobre formas botánicas y luz de tarde.','palette':['#e9d8b7','#bb876d','#596b4e','#80556a'],'motif':'garden','labels':['botánica','luz cálida','estudio','demo'],'titles':['Semilla de sol','Hojas en pausa','Verde temprano','Ventana botánica','Sombra de helecho','Tallo de cobre','Un brote nuevo','La mesa del jardín','Pétalos al viento','Rama de invierno','Luz entre hojas','Cuaderno verde','Flor de sobremesa','Después de la lluvia','Maceta azul','Ritmo vegetal','El último rayo','Herbario imaginado','Jardín pequeño','Calma silvestre']},
