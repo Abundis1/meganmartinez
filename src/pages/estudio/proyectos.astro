@@ -20,9 +20,9 @@ const photoCount = projects.reduce((total, project) => total + project.photos.le
 <body>
   <main class="catalog-shell">
     <header class="catalog-top"><a href="/">← Estudio Lumbre</a><a href="/">← Volver al portafolio</a></header>
-    <section><p class="catalog-eyebrow">Capa silver · catálogo ilustrativo</p><h1>Proyectos de muestra.</h1><p class="catalog-intro">Explora proyectos y sus imágenes ilustrativas. Este catálogo se genera desde los registros normalizados del datalake; todas las entradas son sintéticas y de demostración.</p></section>
-    <aside class="catalog-note"><strong>Demo pública · sin autenticación.</strong> Este conjunto no contiene datos personales ni obra original. No uses la vista como almacenamiento privado.</aside>
-    <div class="catalog-summary"><div class="catalog-stat"><b>{projects.length}</b><span>proyectos sintéticos</span></div><div class="catalog-stat"><b>{photoCount}</b><span>ilustraciones SVG de muestra</span></div><div class="catalog-stat"><b>Bronze → Silver → Gold</b><span>capas de catálogo</span></div></div>
+    <section><p class="catalog-eyebrow">PROYECTOS · ESTUDIO LUMBRE</p><h1>Proyectos de muestra.</h1><p class="catalog-intro">Descubre una selección de proyectos y las imágenes que cuentan cada historia. Esta colección y sus fotografías son ejemplos visuales para personalizar.</p></section>
+    <aside class="catalog-note"><strong>Colección de ejemplo.</strong> Los proyectos y las imágenes son ilustrativos y no representan encargos ni obra original.</aside>
+    <div class="catalog-summary"><div class="catalog-stat"><b>{projects.length}</b><span>proyectos de muestra</span></div><div class="catalog-stat"><b>{photoCount}</b><span>imágenes ilustrativas</span></div></div>
     <section class="project-grid" aria-label="Proyectos de muestra">
       {projects.map((project) => <article class="project-card" id={project.id}>
         <img class="project-cover" src={project.photos[0].asset} alt={project.photos[0].alt} loading="lazy" />
@@ -33,7 +33,7 @@ const photoCount = projects.reduce((total, project) => total + project.photos.le
         </div>
       </article>)}
     </section>
-    <footer class="catalog-foot"><span>Estudio Lumbre · catálogo de demostración</span><span>Los archivos son SVG ilustrativos, no fotografías con licencia.</span></footer>
+    <footer class="catalog-foot"><span>Estudio Lumbre · proyectos de ejemplo</span><span>Los archivos son SVG ilustrativos, no fotografías con licencia.</span></footer>
   </main>
 </body>
 </html>
