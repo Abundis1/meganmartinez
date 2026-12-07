@@ -47,3 +47,29 @@ Después de integrar cambios en `staging`, comprobar la URL local exacta solicit
 ## Contenido y seguridad
 
 No inventar datos personales. Marcar con claridad todo el contenido de demostración. Confirmar derechos de uso antes de incorporar fotografías. Mantener secretos, cachés y artefactos generados fuera del control de versiones.
+
+## Trabajo futuro
+
+- SEO inteligente queda fuera del MVP actual. Planificarlo después de aprobar el contenido real y la identidad pública: metadatos por obra y fanzine, datos estructurados adecuados, títulos y descripciones editoriales, sitemap y revisión de indexación, rendimiento y accesibilidad. Evitar generar texto o datos estructurados con información no confirmada.
+
+## Objetivo del producto y dirección visual
+
+El objetivo principal del sitio es exponer el trabajo de la artista y convertirlo en un MVP público para presentar y vender su obra, sus fanzines y su portafolio. Los textos, nombres e imágenes actuales son de demostración hasta que se apruebe el contenido real.
+
+La dirección visual inicial será cálida y mediterránea: café como tinta principal y verde como segunda tinta. Esta paleta provisional de seis colores se podrá modificar después:
+
+| Uso | Color | Hex |
+| --- | --- | --- |
+| Papel claro | Marfil cálido | `#F6F1E8` |
+| Fondo alterno | Arena | `#E7D9C7` |
+| Tinta principal | Café tostado | `#5A3E2B` |
+| Tinta secundaria | Verde mediterráneo | `#3F5B48` |
+| Acento cálido | Terracota | `#B96546` |
+| Texto sobre claro | Carbón cálido | `#292722` |
+
+## Navegación inclusiva
+
+- La página debe poder recorrerse completamente con teclado, en orden de lectura lógico, con enlaces y controles semánticos.
+- Ofrecer un enlace visible al enfocarlo para saltar al contenido principal y un indicador de foco claramente visible.
+- Mantener legibles los textos y controles; el texto de lectura debe ser de al menos 16 px cuando sea posible.
+- Respetar `prefers-reduced-motion` y asegurar que las escenas y acciones siguen disponibles sin animación.
