@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-    site: 'https://example.com',
+    build: { inlineStylesheets: 'always' },
+    server: {
+        allowedHosts: process.env.MM_PREVIEW_HOST ? [process.env.MM_PREVIEW_HOST] : [],
+    },
     output: 'static',
 });

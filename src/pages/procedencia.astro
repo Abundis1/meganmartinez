@@ -29,13 +29,13 @@ const title = 'Registro de procedencia visual';
       <footer>Prototipo local · Contenido de demostración · No sustituye autenticación ni asesoría legal</footer>
     </main>
     <script>
-      const input = document.querySelector('#image-file');
-      const result = document.querySelector('#result');
-      const formatBytes = (n) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
-      const hex = (buffer) => [...new Uint8Array(buffer)].map((n) => n.toString(16).padStart(2, '0')).join('');
-      function readJpegExif(buffer) {
+      const input = document.querySelector<HTMLInputElement>('#image-file')!;
+      const result = document.querySelector<HTMLElement>('#result')!;
+      const formatBytes = (n: number) => n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`;
+      const hex = (buffer: ArrayBuffer) => [...new Uint8Array(buffer)].map((n) => n.toString(16).padStart(2, '0')).join('');
+      function readJpegExif(buffer: ArrayBuffer) {
         const v = new DataView(buffer);
-        const str = (start, len) => String.fromCharCode(...new Uint8Array(buffer, start, len));
+        const str = (start: number, len: number) => String.fromCharCode(...new Uint8Array(buffer, start, len));
         if (v.byteLength < 4 || v.getUint16(0) !== 0xffd8) return { supported: false };
         let pos = 2;
         while (pos + 4 < v.byteLength) {
@@ -49,13 +49,13 @@ const title = 'Registro de procedencia visual';
             const endian = str(tiff, 2);
             const little = endian === 'II';
             if (!little && endian !== 'MM') return { supported: true };
-            const u16 = (p) => v.getUint16(p, little);
-            const u32 = (p) => v.getUint32(p, little);
+            const u16 = (p: number) => v.getUint16(p, little);
+            const u32 = (p: number) => v.getUint32(p, little);
             if (u16(tiff + 2) !== 42) return { supported: true };
             const ifd = tiff + u32(tiff + 4);
-            const values = {};
+            const values: Record<string,string> = {};
             let gps = false;
-            const readIfd = (at) => {
+            const readIfd = (at: number) => {
               if (at + 2 > v.byteLength) return;
               const count = Math.min(u16(at), 256);
               for (let i = 0; i < count; i++) {
@@ -83,21 +83,22 @@ const title = 'Registro de procedencia visual';
         }
         return { supported: true, values: {}, gps: false };
       }
-      async function perceptualHash(file) {
+      async function perceptualHash(file: File) {
         const bitmap = await createImageBitmap(file);
         const canvas = document.createElement('canvas');
         canvas.width = 9; canvas.height = 8;
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        if (!ctx) throw new Error('Canvas no disponible');
         ctx.drawImage(bitmap, 0, 0, 9, 8); bitmap.close();
         const pixels = ctx.getImageData(0, 0, 9, 8).data;
         let bits = 0n;
         for (let y = 0; y < 8; y++) for (let x = 0; x < 8; x++) {
-          const gray = (i) => 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
+          const gray = (i: number) => 0.299 * pixels[i] + 0.587 * pixels[i + 1] + 0.114 * pixels[i + 2];
           if (gray((y * 9 + x) * 4) > gray((y * 9 + x + 1) * 4)) bits |= 1n << BigInt(y * 8 + x);
         }
         return bits.toString(16).padStart(16, '0');
       }
-      const row = (label, value) => `<div class="data-row"><dt>${label}</dt><dd>${value}</dd></div>`;
+      const row = (label: string, value: unknown) => `<div class="data-row"><dt>${label}</dt><dd>${String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')}</dd></div>`;
       input.addEventListener('change', async () => {
         const file = input.files?.[0];
         if (!file) return;
@@ -120,7 +121,7 @@ const title = 'Registro de procedencia visual';
           if (exif.values) Object.assign(info, exif.values);
           const metadataRows = Object.entries(info).map(([k, v]) => row(k, v)).join('');
           result.innerHTML = `<div class="result-head"><div><p class="kicker">REGISTRO LOCAL</p><h2>Huella de la imagen</h2></div><button type="button" id="clear">Limpiar</button></div><dl>${metadataRows}</dl><p class="gps-flag">${exif.gps ? '⚑ El JPEG contiene un bloque EXIF de GPS. No se muestran las coordenadas.' : '✓ No se detectó bloque EXIF de GPS en los metadatos JPEG revisados.'}</p><div class="hash-block"><span>SHA-256 · archivo exacto</span><code>${sha}</code></div><div class="hash-block"><span>dHash · similitud visual aproximada</span><code>${pHash}</code></div><p class="format-note">${exif.supported ? 'El lector EXIF está limitado a campos comunes en archivos JPEG.' : 'La lectura EXIF solo está habilitada para JPEG; otras propiedades mostradas provienen del archivo local.'}</p>`;
-          document.querySelector('#clear').addEventListener('click', () => { input.value = ''; result.hidden = true; result.innerHTML = ''; });
+          document.querySelector('#clear')?.addEventListener('click', () => { input.value = ''; result.hidden = true; result.innerHTML = ''; });
         } catch (error) {
           result.innerHTML = '<p class="error">No se pudo analizar esta imagen. Intenta con otro archivo en un navegador compatible con Web Crypto.</p>';
         }

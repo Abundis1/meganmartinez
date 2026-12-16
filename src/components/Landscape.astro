@@ -1,0 +1,242 @@
+---
+const { scene } = Astro.props;
+let seed = 290;
+const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const count = (n: number) => Array.from({ length: n }, (_, i) => i);
+const line = (n: number, x: number, y: number) =>
+  count(n)
+    .map((i) => i * x + ' ' + Math.round(y + rand() * 22))
+    .join(' ');
+---
+
+<svg class="land" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <linearGradient id={'sky' + scene} x2="0" y2="1">
+      <stop stop-color={scene === 1 ? '#bfd1ba' : '#f4e7c9'} />
+      <stop offset=".58" stop-color={scene === 1 ? '#f2dfb8' : '#ffc487'} />
+      <stop offset="1" stop-color="#c58656" />
+    </linearGradient>
+    <linearGradient id={'stone' + scene} x2=".2" y2="1">
+      <stop stop-color="#516557" />
+      <stop offset="1" stop-color="#bf9870" />
+    </linearGradient>
+    <g id={'tree' + scene}>
+      <path
+        fill="#503f30"
+        d="M-35 3Q-10 -55 -17 -220L-103 -345 -19 -251 -7 -387 15 -247 101 -342 18 -209Q3 -52 46 1Z"
+      />
+      {count(11).map((i) => (
+        <path
+          d={
+            'M' +
+            (i - 6) * 3 +
+            ' -180 Q' +
+            (i - 7) * 3 +
+            ' -12 ' +
+            (i - 5) * 13 +
+            ' -6 t' +
+            (i - 5) * 11 +
+            ' 12'
+          }
+          stroke={i % 2 ? '#84674a' : '#423b2e'}
+          fill="none"
+          stroke-width="5"
+        />
+      ))}
+      {count(48).map((i) => {
+        const x = Math.round(rand() * 300 - 150),
+          y = Math.round(-340 + Math.abs(x) * 0.4 - rand() * 110);
+        return (
+          <path
+            d={'M' + x + ' ' + y + 'q-65 3 -47 37t70 0q42 -50 -23 -37'}
+            fill={['#354935', '#4c603e', '#72773d', '#96904b', '#243f33'][i % 5]}
+          />
+        );
+      })}
+    </g>
+  </defs>
+  <rect width="1440" height="800" fill={'url(#sky' + scene + ')'} />
+  {scene === 0 && <circle class="sun" cx="693" cy="158" r="94" fill="#fff3c6" />}
+  <g class="distance">
+    <path
+      fill="#fff5d4"
+      opacity=".6"
+      d="M370 213q130 -15 190 -5t184 5M980 90q120 -13 320 4L980 94M-40 334l420 -12 -185 14"
+    />
+    <g fill="none" stroke="#624938" stroke-width="2" stroke-linecap="round">
+      {[0, 1, 2].map((j) => (
+        <path
+          transform={
+            'translate(' +
+            (1070 + j * 45) +
+            ' ' +
+            (115 + (j % 2) * 24) +
+            ') scale(' +
+            (1 - j * 0.15) +
+            ')'
+          }
+          d="M-12 -2Q-5 -3 0 4Q5 -3 14 -5"
+        />
+      ))}
+    </g>
+    <path
+      fill="#d09266"
+      d="M-250 488L0 316 115 383 280 345 515 460 741 339 992 457 1220 304 1450 372 1650 302V600H-250Z"
+    />
+    <path
+      fill={'url(#stone' + scene + ')'}
+      d="M-250 347L45 396 130 435 258 386 360 430 509 406 602 350 675 289 719 277 760 237 778 245 819 189 850 154 862 158 878 201 901 238 926 251 958 239 1009 167 1027 180 1055 228 1095 246 1150 322 1250 366 1300 353 1420 424 1700 350V600H-250Z"
+    />
+    <path
+      fill="#edb36f"
+      opacity=".64"
+      d="M509 406L602 350 675 289 719 277 760 237 778 245 819 189 850 154 796 265 810 261 701 373 758 294 677 326 604 390 620 362ZM926 251L958 239 1009 167 977 256 919 315 949 257ZM1095 246L1150 322 1245 366 1142 338Z"
+    />
+    <path
+      fill="#384e43"
+      opacity=".55"
+      d="M850 155L894 311 850 247 789 330 852 215ZM1009 168L1055 228 1130 334 1041 263 1058 330 999 222 991 266Z"
+    />
+    {count(36).map((i) => (
+      <path
+        d={
+          'M' +
+          (805 + i * 7) +
+          ' ' +
+          Math.round(295 + rand() * 65) +
+          'l' +
+          Math.round(rand() * 150 - 70) +
+          ' 110'
+        }
+        stroke="#dec19b"
+        opacity=".22"
+        stroke-width="3"
+      />
+    ))}
+    <path fill="#657255" d="M-200 409Q110 490 314 447T702 415T1075 396T1700 361V560H-200Z" />
+  </g>
+  {scene === 0 && (
+    <g>
+      {count(68).map((i) => (
+        <rect
+          x={i * 22}
+          y={Math.round(444 + rand() * 40)}
+          width="23"
+          height="56"
+          fill={i % 2 ? '#c5986c' : '#d9b489'}
+        />
+      ))}
+      <polygon points={'0 540 ' + line(241, 6, 468) + ' 1440 540'} fill="#46513a" />
+      <g stroke="#3b4130" fill="none" stroke-width="3">
+        <path d="M0 501H1440M0 508H1440" />
+        {count(21).map((i) => (
+          <path d={'M' + i * 74 + ' 497v22'} />
+        ))}
+      </g>
+      <path fill="#776252" d="M0 510H1440V800H0Z" />
+      <path stroke="#ead2a2" stroke-width="4" d="M0 517H1440M0 624H1440" />
+      <path stroke="#e4ba77" stroke-width="7" stroke-dasharray="99 61" d="M0 578H1440" />
+      {[60, 1360].map((x) => (
+        <path
+          transform={'translate(' + x + ' 514)'}
+          d="M0 0V-142Q0 -180 51 -177h18"
+          stroke="#47493a"
+          stroke-width="6"
+          fill="none"
+        />
+      ))}
+    </g>
+  )}
+  {(scene === 1 || scene === 2) && (
+    <g>
+      <path fill="#606b37" d="M0 392Q490 515 920 401T1440 348V800H0Z" />
+      <path fill="#c59962" d="M0 454Q531 340 1080 470T1020 761L0 800Z" />
+      <path
+        fill="#4c8274"
+        d="M0 463C610 364 1590 539 824 599S333 745 650 800H1440V629Q1476 351 0 455Z"
+      />
+      <path
+        fill="none"
+        stroke="#94b39a"
+        stroke-width="23"
+        d="M0 457C680 382 1610 537 1004 612S526 755 886 820"
+      />
+      {count(70).map(() => (
+        <path
+          stroke="#efdcad"
+          stroke-width="2"
+          opacity=".65"
+          d={
+            'M' +
+            Math.round(835 + rand() * 360) +
+            ' ' +
+            Math.round(473 + rand() * 93) +
+            'h' +
+            Math.round(rand() * 80)
+          }
+        />
+      ))}
+      {[
+        [-10, 454, 0.96],
+        [185, 453, 0.65],
+        [1250, 399, 0.74],
+        [1380, 468, 1.2],
+        [1132, 425, 0.83],
+        [70, 575, 1.27],
+      ].map(([x, y, s]) => (
+        <use href={'#tree' + scene} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} />
+      ))}
+      <g fill="#384e33">
+        {count(68).map(() => (
+          <path
+            transform={
+              'translate(' + Math.round(rand() * 650) + ' ' + (530 + Math.round(rand() * 62)) + ')'
+            }
+            d="M0 6l-8 -18 8 8 4 -20 2 18 13 -10 -8 22Z"
+          />
+        ))}
+      </g>
+      <path d="M0 579Q300 552 728 610T1440 632V810H0Z" fill="#5b6239" />
+    </g>
+  )}
+  {scene === 3 && (
+    <g>
+      <path fill="#9b5839" d="M0 350H1440V800H0Z" />
+      <path fill="#be7852" d="M0 0H1440V170L0 660Z" />
+      <path fill="#f2c58b" d="M0 0H1190L0 534Z" />
+      <use href="#tree3" transform="translate(1300 630) scale(1.6)" />
+    </g>
+  )}
+  {scene !== 2 && (
+    <g>
+      <path fill="#bc9272" d="M0 637H1440V800H0Z" />
+      <path fill="#ebc69a" d="M0 646H1440V742H0Z" />
+      <path
+        stroke="#987252"
+        stroke-width="2"
+        d={count(12)
+          .map((i) => 'M' + i * 140 + ' 646l' + (i - 5) * 37 + ' 96')
+          .join(' ')}
+      />
+      <path fill="#735849" d="M0 752H1440V800H0Z" />
+    </g>
+  )}
+  {scene === 2 && (
+    <g class="steps">
+      {count(11).map((i) => (
+        <g transform={'translate(' + i * 64 + ' ' + (404 + i * 29) + ')'}>
+          <rect width="1440" height="400" fill="#995e41" />
+          <rect width="1440" height="11" fill="#ebbf87" />
+        </g>
+      ))}
+      <path fill="#dbac7c" d="M640 694H1440V800H640Z" />
+      <path d="M0 383L735 718V800H0Z" fill="#7c503a" />
+      <path
+        d="M0 270L725 598M140 333V456M460 479V620M714 594V733"
+        fill="none"
+        stroke="#38483b"
+        stroke-width="8"
+      />
+    </g>
+  )}
+</svg>

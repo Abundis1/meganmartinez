@@ -1,0 +1,182 @@
+---
+import '../styles/ribera.css';
+const { gallery = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/mm.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta
+      name="description"
+      content="Recorrido de muestra por obra, prints y fanzines en un paisaje de Nuevo León."
+    />
+    <title>{gallery ? 'Portafolio' : 'Una obra en movimiento'} · MM · Maqueta</title>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">
+      Saltar al contenido
+    </a>
+    <header>
+      <a class="logo" href="/" aria-label="MM Maqueta, inicio">
+        MM <small>Maqueta</small>
+      </a>
+      <nav aria-label="Principal">
+        <a href="/#avenida">Recorrido</a>
+        <a href="/portafolio/" aria-current={gallery ? 'page' : undefined}>
+          Portafolio
+        </a>
+        <a href="/#ediciones">Ediciones</a>
+        <a href="/#contacto">Contacto</a>
+      </nav>
+    </header>
+    <main id="contenido" tabindex="-1">
+      <slot />
+    </main>
+    <dialog aria-labelledby="title" aria-describedby="demo">
+      <form method="dialog">
+        <button class="close" aria-label="Cerrar ficha">
+          ×
+        </button>
+      </form>
+      <div class="sheet">
+        <div class="viewer">
+          <button class="zoom" aria-label="Ampliar imagen" aria-pressed="false">
+            <img alt="" />
+          </button>
+          <div class="pager" hidden>
+            <button aria-label="Página anterior">←</button>
+            <span role="status"></span>
+            <button aria-label="Página siguiente">→</button>
+          </div>
+        </div>
+        <div class="details">
+          <small id="demo">Ficha de muestra · Título e imágenes de ejemplo</small>
+          <h2 id="title" tabindex="-1"></h2>
+          <p id="description"></p>
+          <dl></dl>
+          <p id="availability"></p>
+          <a class="action" id="ask" href="/#contacto">
+            Consultar esta pieza ↗
+          </a>
+          <p>Canal pendiente de aprobación</p>
+          <a href="/portafolio/">Ver portafolio completo</a>
+        </div>
+      </div>
+    </dialog>
+    <script>
+      import { works, picture, alt, email } from '../catalog';
+      const dialog = document.querySelector('dialog')!;
+      const title = dialog.querySelector('h2')!;
+      const zoom = dialog.querySelector<HTMLButtonElement>('.zoom')!;
+      const img = zoom.querySelector('img')!;
+      const pager = dialog.querySelector<HTMLElement>('.pager')!;
+      const [prev, next] = pager.querySelectorAll('button');
+      const ask = dialog.querySelector<HTMLAnchorElement>('#ask')!;
+      let page = 0,
+        selected = 0;
+      function resize(large = false) {
+        zoom.setAttribute('aria-pressed', String(large));
+        zoom.setAttribute('aria-label', large ? 'Reducir imagen' : 'Ampliar imagen');
+        zoom.classList.toggle('large', large);
+        zoom.scrollTo(0, 0);
+        zoom.style.touchAction = large ? 'auto' : 'pan-y';
+      }
+      function showPage(index: number) {
+        const pages = works[selected].images;
+        page = Math.max(0, Math.min(pages.length - 1, index));
+        resize();
+        img.src = picture(pages[page]);
+        img.alt = alt[pages[page]];
+        pager.querySelector('span')!.textContent = 'Página ' + (page + 1) + ' de ' + pages.length;
+        prev.disabled = page === 0;
+        next.disabled = page === pages.length - 1;
+      }
+      zoom.onclick = () => resize(!zoom.classList.contains('large'));
+      prev.onclick = () => showPage(page - 1);
+      next.onclick = () => showPage(page + 1);
+      let start = 0;
+      zoom.ontouchstart = (e) => {
+        start = e.touches[0].clientX;
+      };
+      zoom.ontouchend = (e) => {
+        const delta = e.changedTouches[0].clientX - start;
+        if (!pager.hidden && Math.abs(delta) > 45 && !zoom.classList.contains('large')) {
+          if (e.cancelable) e.preventDefault();
+          showPage(page - Math.sign(delta));
+        }
+      };
+      // Keep closing responsive even when a flick suppresses the next synthetic click.
+      const close = dialog.querySelector<HTMLButtonElement>('.close')!;
+      close.ontouchend = (e) => {
+        const point = e.changedTouches[0];
+        if (document.elementFromPoint(point.clientX, point.clientY) !== close) return;
+        if (e.cancelable) e.preventDefault();
+        dialog.close();
+      };
+      dialog.onkeydown = (e) => {
+        if (
+          zoom.classList.contains('large') &&
+          document.activeElement === zoom &&
+          e.key.startsWith('Arrow')
+        ) {
+          e.preventDefault();
+          zoom.scrollBy(
+            (Number(e.key === 'ArrowRight') - Number(e.key === 'ArrowLeft')) * 90,
+            (Number(e.key === 'ArrowDown') - Number(e.key === 'ArrowUp')) * 90,
+          );
+        }
+        if (
+          !pager.hidden &&
+          !zoom.classList.contains('large') &&
+          ['ArrowLeft', 'ArrowRight'].includes(e.key)
+        ) {
+          e.preventDefault();
+          showPage(page + (e.key === 'ArrowLeft' ? -1 : 1));
+        }
+      };
+      document.querySelectorAll<HTMLElement>('[data-piece]').forEach((button) => {
+        button.onclick = () => {
+          selected = Number(button.dataset.piece);
+          const work = works[selected];
+          title.textContent = work.title;
+          dialog.querySelector('#description')!.textContent = work.description;
+          const list = dialog.querySelector('dl')!;
+          list.replaceChildren();
+          for (const [label, value] of Object.entries({ Categoría: work.category, ...work.fields })) {
+            const term = document.createElement('dt'),
+              detail = document.createElement('dd');
+            term.textContent = label;
+            detail.textContent = value || 'Por confirmar';
+            list.append(term, detail);
+          }
+          dialog.querySelector('#availability')!.textContent =
+            work.availability || 'Disponibilidad por confirmar';
+          pager.hidden = work.images.length < 2;
+          showPage(0);
+          ask.href = '/?pieza=' + selected + '#contacto';
+          dialog.showModal();
+          title.focus({ preventScroll: true });
+          dialog.scrollTop = 0;
+        };
+      });
+      ask.onclick = () => dialog.close();
+      const reference = document.querySelector('#reference');
+      const item = new URLSearchParams(location.search).get('pieza');
+      if (reference) {
+        const work = item !== null ? works[Number(item)] : null;
+        const subject = work ? 'Consulta sobre ' + work.title + ' (muestra)' : 'Consulta sobre obra';
+        reference.textContent = subject;
+        if (email) {
+          const link = document.createElement('a');
+          link.href = 'mailto:' + email + '?subject=' + encodeURIComponent(subject);
+          link.textContent = 'Escribir por correo';
+          document.querySelector('#channel')?.replaceChildren(link);
+        }
+      }
+    </script>
+  </body>
+</html>

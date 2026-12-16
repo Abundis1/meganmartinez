@@ -1,0 +1,38 @@
+---
+import Layout from '../components/Layout.astro';
+import { works, categories, picture, alt } from '../catalog';
+---
+
+<Layout gallery>
+  <section class="gallery">
+    <small>MM · Selección de muestra</small>
+    <h1>Portafolio</h1>
+    <div class="filters" role="group" aria-label="Filtrar portafolio">
+      {['Todo', ...categories].map((name, i) => (
+        <button aria-pressed={i === 0}>{name}</button>
+      ))}
+    </div>
+    <div class="grid">
+      {works.map((w, i) => (
+        <button data-piece={i} data-category={w.category} aria-haspopup="dialog">
+          <img src={picture(w.images[0])} alt={alt[w.images[0]]} />
+          <small>{w.category} · Ejemplo</small>
+          {w.title} ↗
+        </button>
+      ))}
+    </div>
+    <a href="/#avenida">← Volver al recorrido</a>
+  </section>
+</Layout>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('.filters button');
+  filters.forEach(
+    (button, i) =>
+      (button.onclick = () => {
+        filters.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        document.querySelectorAll<HTMLElement>('[data-category]').forEach((item) => {
+          item.hidden = i !== 0 && item.dataset.category !== button.textContent;
+        });
+      }),
+  );
+</script>

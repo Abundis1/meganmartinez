@@ -1,205 +1,173 @@
 ---
-import '../styles/global.css';
-import projectsData from '../data-lake/silver/projects.json';
-const demoProjectCount = projectsData.projects.length;
+import Layout from '../components/Layout.astro';
+import Landscape from '../components/Landscape.astro';
+import Skater from '../components/Skater.astro';
+import { picture, alt, works } from '../catalog';
+const ids = ['avenida', 'rio', 'contacto', 'ediciones'];
 
-// Replace each src only after the artist selects an image and confirms usage rights.
+const captions = [
+  'Al pie del Cerro de la Silla, un personaje patina en RipStik por la banqueta junto al camión que lleva la primera pieza.',
+  'La banqueta sigue el cauce curvo del río. Una pieza flota entre los sabinos.',
+  'El personaje recoge su tabla y baja las escaleras hacia el panel de contacto.',
+  'A un lado, entre plantas, aparecen un print y un fanzine.',
+];
 ---
 
-<!doctype html>
-<html lang="es">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#e6e2d8" />
-        <meta name="description" content="MM — recorrido de muestra por un portafolio artístico. Contenido e imágenes ilustrativos." />
-        <title>MM — Recorrido de obra · Maqueta</title>
-    </head>
-    <body>
-        <a class="skip-link" href="#inicio">Saltar al contenido</a>
-        <header class="masthead">
-            <a class="monogram" href="#inicio" aria-label="MM, inicio">MM<span>PORTAFOLIO · MAQUETA</span></a>
-            <nav aria-label="Navegación principal"><a href="#recorrido">Recorrido</a><a href="#contacto">Contacto</a></nav>
-            <a class="header-cta" href="#recorrido">Ver recorrido <span aria-hidden="true">↘</span></a>
-            <button class="studio-toggle" id="studio-toggle" type="button" aria-expanded="false" aria-controls="studio-sidebar"><span class="studio-toggle-icon" aria-hidden="true">▦</span><span>Estudio demo</span></button>
-        </header>
-        <aside class="studio-sidebar" id="studio-sidebar" aria-label="Herramientas del estudio" hidden>
-            <div class="studio-sidebar-head"><div><p class="overline">ESPACIO DE TRABAJO · DEMO</p><h2>Tu estudio</h2></div><button class="studio-close" id="studio-close" type="button" aria-label="Cerrar herramientas">×</button></div>
-            <p class="studio-disclaimer"><strong>Prototipo sin autenticación.</strong> El contenido es de muestra y esta vista no protege información privada.</p>
-            <div class="studio-tile-grid">
-                <a class="studio-tile studio-tile-projects" href="/estudio/proyectos/"><span class="studio-tile-icon" aria-hidden="true">▧</span><span class="studio-tile-title">Proyectos</span><span class="studio-tile-meta">Catálogo · {demoProjectCount} proyectos</span></a>
-                <a class="studio-tile studio-tile-metadata" href="/tools/metadata/"><span class="studio-tile-icon" aria-hidden="true">EX</span><span class="studio-tile-title">Metadata</span><span class="studio-tile-meta">Leer y reescribir JPEG</span></a>
-                <a class="studio-tile studio-tile-provenance" href="/procedencia/"><span class="studio-tile-icon" aria-hidden="true">◎</span><span class="studio-tile-title">Procedencia</span><span class="studio-tile-meta">Huella local de imagen</span></a>
-                <a class="studio-tile studio-tile-library" href="#recorrido"><span class="studio-tile-icon" aria-hidden="true">▤</span><span class="studio-tile-title">Portafolio</span><span class="studio-tile-meta">Obras de muestra</span></a>
+<Layout>
+  <div class="journey">
+    <div class="stage">
+      {ids.map((id, i) => (
+        <section id={id} class="scene" aria-labelledby={'heading' + i} tabindex="-1">
+          <div class="world">
+            <Landscape scene={i} />
+          </div>
+          <p class="sr">{captions[i]}</p>
+          {i === 0 && (
+            <>
+              <div class="copy">
+                <small>01 / 04　·　Nuevo León</small>
+                <h1 id="heading0" aria-label="Una obra en movimiento.">
+                  Una obra en
+                  <br />
+                  <em>movimiento.</em>
+                </h1>
+                <a href="#rio" class="continue">
+                  Seguir el recorrido ↓
+                </a>
+              </div>
+              <div class="truck">
+                <svg viewBox="0 0 600 260" aria-hidden="true">
+                  <ellipse cx="304" cy="243" rx="294" ry="12" opacity=".24" />
+                  <path fill="#3d3830" d="M9 198H589V228H9Z" />
+                  <rect
+                    x="10"
+                    y="5"
+                    width="408"
+                    height="198"
+                    rx="5"
+                    fill="#ffebc4"
+                    stroke="#604b36"
+                    stroke-width="4"
+                  />
+                  <path
+                    fill="#ad4524"
+                    stroke="#4c372b"
+                    stroke-width="4"
+                    d="M426 218V46Q426 32 444 32H508Q525 32 531 50L560 138 586 148 590 215Z"
+                  />
+                  <path fill="#37463c" stroke="#f2bc83" stroke-width="4" d="M446 54H511L540 133H446Z" />
+                  <path fill="#94a79a" d="M450 58H505L450 122Z" />
+                  <path d="M444 152h20M431 174H587M6 190H412" stroke="#f4c884" stroke-width="6" />
+                  <rect x="568" y="181" width="21" height="13" fill="#fff1b8" />
+                  <rect x="558" y="208" width="40" height="14" fill="#403c34" />
+                  {[76, 152, 508].map((x) => (
+                    <g transform={'translate(' + x + ' 216)'}>
+                      <circle r="35" fill="#282922" />
+                      <circle r="21" fill="#b4a78a" />
+                      <circle r="12" fill="#574f41" />
+                      <path class="spoke" d="M-15 0H15M0 -15V15" stroke="#e2ceae" stroke-width="4" />
+                    </g>
+                  ))}
+                </svg>
+                <button
+                  class="billboard"
+                  data-piece="0"
+                  aria-haspopup="dialog"
+                  aria-label="Ver obra de muestra Herbario"
+                >
+                  <img src={picture(1)} alt={alt[1]} />
+                  <span>Ver obra ↗</span>
+                </button>
+              </div>
+            </>
+          )}
+          {i === 1 && (
+            <>
+              <div class="copy">
+                <small>02 / 04　·　La ribera</small>
+                <h2 id="heading1">
+                  Junto al <em>río.</em>
+                </h2>
+              </div>
+              <button class="floating" data-piece="1" aria-haspopup="dialog">
+                <img src={picture(2)} alt={alt[2]} />
+                <span>Ver obra ↗</span>
+              </button>
+            </>
+          )}
+          {i === 2 && (
+            <div class="panel">
+              <small>03 / 04　·　Contacto</small>
+              <h2 id="heading2">
+                Hablemos
+                <br />
+                <em>de obra.</em>
+              </h2>
+              <strong id="reference">Consulta sobre obra</strong>
+              <p id="channel">El correo de contacto está por confirmar. Aún no se envían consultas.</p>
+              <a class="action" href="#ediciones">
+                Ver ediciones →
+              </a>
             </div>
-            <p class="studio-sidebar-foot">Imágenes y datos marcados como demostración.</p>
-        </aside>
-
-        <main id="inicio" tabindex="-1">
-            <section class="journey" id="recorrido" aria-label="Recorrido por el portafolio de MM">
-                <div class="journey-stage" id="journey-stage">
-                    <div class="journey-track" id="journey-track">
-                        <section class="journey-scene scene-road" aria-labelledby="hero-title" data-scene="01">
-                            <div class="scene-sky" aria-hidden="true"><span class="scene-sun"></span><span class="mountain mountain-far"></span><span class="mountain mountain-near"></span><span class="road-ribbon"></span><span class="sidewalk sidewalk-road"></span></div>
-                            <div class="scene-topline"><span>MM · PORTAFOLIO EN DESARROLLO</span><span>01 — LA AVENIDA</span></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Activar movimiento</button>
-                            <div class="hero-copy"><p class="overline"><span></span> ARTE · PAISAJE REGIOMONTANO · MAQUETA</p><h1 id="hero-title">Una obra<br />en movimiento<span>.</span></h1><p class="hero-description">Para curadores, coleccionistas y personas que buscan obra: descubre piezas, explora sus detalles y consulta opciones de adquisición.</p><a class="text-link" href="#obra-rio">Seguir el recorrido <span aria-hidden="true">↓</span></a></div>
-                            <div class="pedestrian pedestrian-first" aria-label="Personaje caminando"><span class="person-head"></span><span class="person-body"></span><span class="person-leg leg-a"></span><span class="person-leg leg-b"></span></div>
-                            <div class="truck" id="truck" aria-label="Camión que promociona una obra de MM">
-                                <div class="truck-trailer"><span class="truck-brand">MM <small>OBRA EN TRÁNSITO</small></span><button class="truck-art art-slot" type="button" data-work="obra-01" aria-label="Abrir detalles de la obra de muestra promocionada por el camión"><img src="/images/muestra-01.svg" alt="Marcador ilustrativo de una obra; se reemplazará por una imagen aprobada" /><span>VER OBRA <b aria-hidden="true">↗</b></span></button></div>
-                                <div class="truck-cab"><span></span></div><i class="truck-wheel wheel-a"></i><i class="truck-wheel wheel-b"></i><i class="truck-wheel wheel-c"></i>
-                            </div>
-                            <div class="scene-bottomline"><span>DESLIZA PARA AVANZAR</span><span class="scroll-indicator" aria-hidden="true">↓</span><span>MONTERREY · NUEVO LEÓN</span></div>
-                        </section>
-
-                        <section class="journey-scene scene-river" id="obra-rio" aria-labelledby="river-title" data-scene="02">
-                            <div class="river-bank" aria-hidden="true"><span class="river-water"></span><span class="river-shore"></span><span class="sabinos sabino-one"></span><span class="sabinos sabino-two"></span><span class="roots"></span></div>
-                            <div class="scene-topline"><span>02 — A LA ORILLA DEL RÍO</span><span>UN PAISAJE DE NUEVO LEÓN</span></div>
-                            <div class="river-copy"><p class="overline">PORTAFOLIO · OBRA</p><h2 id="river-title">Una pausa<br />junto al <em>río.</em></h2><p>La escena abre espacio para observar una pieza y conocer su ficha. La imagen actual es un marcador de maqueta.</p><button class="outline-button" type="button" data-work="obra-02">Abrir ficha de muestra <span aria-hidden="true">↗</span></button></div>
-                            <button class="river-art art-slot" type="button" data-work="obra-02" aria-label="Abrir detalles de la obra de muestra junto al río"><img src="/images/muestra-02.svg" alt="Marcador ilustrativo para una obra del portafolio; fotografía pendiente" /><span>OBRA DE MUESTRA · ABRIR FICHA</span></button>
-                            <div class="pedestrian pedestrian-reverse" aria-label="Personaje continúa el recorrido hacia la izquierda"><span class="person-head"></span><span class="person-body"></span><span class="person-leg leg-a"></span><span class="person-leg leg-b"></span></div>
-                            <p class="scene-footnote">SABINOS · TRONCOS · RAÍCES · AGUA</p>
-                        </section>
-
-                        <section class="journey-scene scene-contact" id="contacto" aria-labelledby="contact-title" data-scene="03">
-                            <div class="stair-landscape" aria-hidden="true"><span class="stair-hill"></span><span class="stairway"></span><span class="stair-rail"></span></div>
-                            <div class="scene-topline"><span>03 — BAJAR HACIA EL ENCUENTRO</span><span>CONTACTO</span></div>
-                            <div class="contact-card"><p class="overline">CONSULTAS SOBRE OBRA</p><h2 id="contact-title">¿Te interesa<br />una pieza?</h2><p>Pregunta por su disponibilidad y formas de adquisición. La compra se conversa directamente; esta maqueta no procesa pagos.</p><div class="contact-pending"><span>CANAL DE CONTACTO</span><strong>Datos de MM pendientes de aprobación</strong></div><span class="contact-note">Correo y redes se agregarán cuando se confirmen.</span></div>
-                            <div class="pedestrian pedestrian-descend" aria-hidden="true"><span class="person-head"></span><span class="person-body"></span><span class="person-leg leg-a"></span><span class="person-leg leg-b"></span></div>
-                            <a class="scene-next" href="#prints">Continuar a prints <span aria-hidden="true">→</span></a>
-                        </section>
-
-                        <section class="journey-scene scene-prints" id="prints" aria-labelledby="prints-title" data-scene="04">
-                            <div class="print-backdrop" aria-hidden="true"><span></span><span></span><span></span></div>
-                            <div class="scene-topline"><span>04 — CAMBIO DE ESCENA</span><span>EDICIONES IMPRESAS</span></div>
-                            <div class="prints-art art-slot"><img src="/images/muestra-03.svg" alt="Marcador ilustrativo de prints; formatos y fotografías por definir" /><span>IMAGEN DE MUESTRA</span></div>
-                            <div class="prints-copy"><p class="overline">UNA ÚLTIMA PARADA</p><h2 id="prints-title">Obra para<br /><em>llevar.</em></h2><p>Esta sección podrá presentar prints, formatos y disponibilidad cuando esos datos estén definidos.</p><button class="outline-button" type="button" data-work="prints">Ver información de muestra <span aria-hidden="true">↗</span></button><span class="prints-status">FORMATOS · PRECIOS · DISPONIBILIDAD: PENDIENTES</span></div>
-                            <div class="scene-bottomline"><span>FIN DEL RECORRIDO</span><a href="#inicio">VOLVER AL INICIO ↑</a></div>
-                        </section>
-                    </div>
-                    <nav class="journey-dots" aria-label="Escenas del recorrido">
-                        <button type="button" data-go="0" aria-label="Ir a escena 1: avenida" aria-current="step">01</button><button type="button" data-go="1" aria-label="Ir a escena 2: río">02</button><button type="button" data-go="2" aria-label="Ir a escena 3: contacto">03</button><button type="button" data-go="3" aria-label="Ir a escena 4: prints">04</button>
-                    </nav>
-                    <div class="journey-progress" aria-hidden="true"><span id="journey-progress-fill"></span></div>
-                </div>
-            </section>
-            <section class="portfolio-strip" id="obra" aria-label="Nota sobre las imágenes">
-                <p><strong>Portafolio en preparación.</strong> Los espacios de imagen están listos para recibir fotografías de obra seleccionadas por MM. Los marcadores actuales son SVG ilustrativos; no representan obras reales.</p>
-                <span>MM · MAQUETA UX</span>
-            </section>
-        </main>
-        <footer><a class="footer-mark" href="#inicio">MM</a><span>MAQUETA DE DISEÑO · CONTENIDO FICTICIO</span><a href="#inicio">Volver al inicio ↑</a></footer>
-
-        <dialog class="art-dialog" id="art-dialog" aria-labelledby="dialog-title">
-            <button class="dialog-close" type="button" aria-label="Cerrar ficha">×</button>
-            <div class="dialog-image"><img id="dialog-image" src="/images/muestra-01.svg" alt="" /><span>IMAGEN DE MUESTRA · SIN DERECHOS CONFIRMADOS</span></div>
-            <div class="dialog-copy"><p class="overline">FICHA · INFORMACIÓN DE EJEMPLO</p><h2 id="dialog-title">Obra de muestra</h2><p id="dialog-meta" class="dialog-meta">Detalles por definir</p><p class="dialog-description">Al seleccionar una fotografía aprobada se podrán agregar título, técnica, dimensiones y año. Esta ficha es solo una estructura de muestra.</p><div class="dialog-acquisition"><span>ADQUISICIÓN</span><p>Consulta disponibilidad y formas de adquisición directamente con MM. No hay compra ni pago en línea en esta etapa.</p><button class="dialog-contact" id="dialog-contact" type="button">Ir a información de contacto <span aria-hidden="true">↘</span></button><small>Los datos de contacto todavía están pendientes.</small></div></div>
-        </dialog>
-        <script>
-            const journey = document.querySelector('.journey');
-            const stage = document.querySelector('#journey-stage');
-            const progressFill = document.querySelector('#journey-progress-fill');
-            const sceneButtons = [...document.querySelectorAll('.journey-dots button')];
-            const motionToggle = document.querySelector('#motion-toggle');
-            const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-            const syncMotionToggle = () => {
-                if (!motionToggle) return;
-                motionToggle.hidden = !reducedMotion.matches;
-                if (!reducedMotion.matches) {
-                    document.body.classList.remove('motion-enabled');
-                    motionToggle.setAttribute('aria-pressed', 'false');
-                    motionToggle.textContent = 'Activar movimiento';
-                }
-            };
-            syncMotionToggle();
-            reducedMotion.addEventListener('change', syncMotionToggle);
-            motionToggle?.addEventListener('click', () => {
-                const enabled = document.body.classList.toggle('motion-enabled');
-                motionToggle.setAttribute('aria-pressed', String(enabled));
-                motionToggle.textContent = enabled ? 'Desactivar movimiento' : 'Activar movimiento';
-                requestJourneyUpdate();
-            });
-            let ticking = false;
-            const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
-            const easeInOut = (value) => { const t = clamp(value); return t * t * (3 - 2 * t); };
-            const updateJourney = () => {
-                if (!journey || !stage) return;
-                const bounds = journey.getBoundingClientRect();
-                const travel = Math.max(1, journey.offsetHeight - window.innerHeight);
-                const progress = clamp(-bounds.top / travel);
-                const phasePosition = progress * 4;
-                const sceneIndex = Math.min(3, Math.floor(phasePosition));
-                const sceneProgress = sceneIndex === 3 ? 1 : phasePosition - sceneIndex;
-                const motionProgress = easeInOut(sceneProgress / .72);
-                const fadeProgress = easeInOut((sceneProgress - .68) / .24);
-                const transitionProgress = sceneIndex === 3 ? 0 : easeInOut((sceneProgress - .5) / .5);
-                const trackPosition = Math.min(3, sceneIndex + transitionProgress);
-                stage.style.setProperty('--progress', String(progress));
-                stage.style.setProperty('--track-offset', `${-trackPosition * 100}vw`);
-                stage.style.setProperty('--scene-actor-opacity', String(sceneIndex === 3 ? 1 : 1 - fadeProgress));
-                stage.style.setProperty('--truck-offset', `${sceneIndex === 0 ? motionProgress * 100 : 0}vw`);
-                stage.style.setProperty('--walker-road-offset', `${sceneIndex === 0 ? motionProgress * 70 : 0}vw`);
-                stage.style.setProperty('--walker-river-offset', `${sceneIndex === 1 ? -motionProgress * 60 : 0}vw`);
-                stage.style.setProperty('--walker-stairs-offset', `${sceneIndex === 2 ? motionProgress * 34 : 0}vw`);
-                stage.style.setProperty('--walker-stairs-y', `${sceneIndex === 2 ? motionProgress * 10 : 0}vh`);
-                stage.style.setProperty('--step-angle', `${sceneIndex < 3 ? Math.sin(motionProgress * Math.PI * 10) * 26 : 0}deg`);
-                if (progressFill) progressFill.style.transform = `scaleX(${progress})`;
-                const active = Math.min(3, Math.floor(progress * 4));
-                sceneButtons.forEach((button, index) => {
-                    if (index === active) button.setAttribute('aria-current', 'step');
-                    else button.removeAttribute('aria-current');
-                });
-                ticking = false;
-            };
-            const requestJourneyUpdate = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateJourney); } };
-            window.addEventListener('scroll', requestJourneyUpdate, { passive: true });
-            window.addEventListener('resize', requestJourneyUpdate);
-            updateJourney();
-            const goToScene = (index) => {
-                if (reducedMotion.matches && !document.body.classList.contains('motion-enabled')) {
-                    journey.querySelectorAll('.journey-scene')[Math.max(0, Math.min(3, index))]?.scrollIntoView({ behavior: 'auto' });
-                    return;
-                }
-                const travel = journey.offsetHeight - window.innerHeight;
-                const targetProgress = Math.max(0, Math.min(3, index)) / 4;
-                window.scrollTo({ top: journey.offsetTop + travel * targetProgress, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-            };
-            sceneButtons.forEach((button) => button.addEventListener('click', () => goToScene(Number(button.dataset.go))));
-            document.querySelectorAll('a[href="#obra-rio"], a[href="#contacto"], a[href="#prints"]').forEach((link) => link.addEventListener('click', (event) => {
-                event.preventDefault();
-                const sceneIndex = link.hash === '#obra-rio' ? 1 : link.hash === '#contacto' ? 2 : 3;
-                goToScene(sceneIndex);
-            }));
-
-            const workData = Object.fromEntries([['obra-01', worksForDialog('Obra de muestra 01', 'Ficha de obra · ejemplo', '/images/muestra-01.svg')], ['obra-02', worksForDialog('Obra de muestra 02', 'Ficha de obra · ejemplo', '/images/muestra-02.svg')], ['prints', worksForDialog('Prints de muestra', 'Información de prints · ejemplo', '/images/muestra-03.svg')]]);
-            function worksForDialog(title, meta, src) { return { title, meta, src }; }
-            const dialog = document.querySelector('#art-dialog');
-            const dialogTitle = document.querySelector('#dialog-title');
-            const dialogMeta = document.querySelector('#dialog-meta');
-            const dialogImage = document.querySelector('#dialog-image');
-            document.querySelectorAll('[data-work]').forEach((button) => button.addEventListener('click', () => {
-                const work = workData[button.dataset.work];
-                if (!work || !dialog) return;
-                dialogTitle.textContent = work.title;
-                dialogMeta.textContent = work.meta;
-                dialogImage.src = work.src;
-                dialogImage.alt = `${work.title}, imagen de muestra`;
-                dialog.showModal();
-            }));
-            document.querySelector('.dialog-close')?.addEventListener('click', () => dialog.close());
-            dialog?.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
-            document.querySelector('#dialog-contact')?.addEventListener('click', () => {
-                dialog.close();
-                goToScene(2);
-            });
-
-            const studioToggle = document.querySelector('#studio-toggle');
-            const studioSidebar = document.querySelector('#studio-sidebar');
-            const studioClose = document.querySelector('#studio-close');
-            const closeStudio = () => { studioSidebar.hidden = true; studioToggle.setAttribute('aria-expanded', 'false'); studioToggle.focus(); };
-            studioToggle.addEventListener('click', () => { const open = studioSidebar.hidden; studioSidebar.hidden = !open; studioToggle.setAttribute('aria-expanded', String(open)); if (open) studioClose.focus(); });
-            studioClose.addEventListener('click', closeStudio);
-            document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !studioSidebar.hidden) closeStudio(); });
-            document.addEventListener('click', (event) => { if (!studioSidebar.hidden && !studioSidebar.contains(event.target) && !studioToggle.contains(event.target)) closeStudio(); });
-        </script>
-    </body>
-</html>
+          )}
+          {i === 3 && (
+            <>
+              <div class="copy">
+                <small>04 / 04　·　Ediciones</small>
+                <h2 id="heading3">
+                  Obra <em>para llevar.</em>
+                </h2>
+                <a class="continue" href="/portafolio/">
+                  Explorar portafolio ↗
+                </a>
+              </div>
+              <div class="shelf">
+                {[2, 3].map((n) => (
+                  <button data-piece={n} aria-haspopup="dialog">
+                    <img src={picture(n + 1)} alt={alt[n + 1]} />
+                    <span>{works[n].category} ↗</span>
+                  </button>
+                ))}
+              </div>
+              <svg class="plant" viewBox="0 0 160 300" aria-hidden="true">
+                {[0, 1, 2, 3, 4, 5, 6].map((j) => (
+                  <path
+                    d="M80 230Q55 50 80 5Q112 90 80 230"
+                    fill={j % 2 ? '#526134' : '#233e2d'}
+                    transform={'rotate(' + (j * 18 - 54) + ' 80 230)'}
+                  />
+                ))}
+                <path fill="#943d26" d="M23 200H135L120 290H42Z" />
+                <path fill="#d07944" d="M20 190H140V210H20Z" />
+              </svg>
+            </>
+          )}
+          {i < 3 && (
+            <div class="still">
+              <Skater />
+            </div>
+          )}
+          <div class="foot">
+            <span>Maqueta · 0{i + 1}</span>
+            <a href={'#' + ids[(i + 1) % 4]}>
+              {['Al río ↓', 'Contacto ↓', 'Ediciones →', 'Volver al inicio ↑'][i]}
+            </a>
+          </div>
+        </section>
+      ))}
+      <div class="fixed-foot foot" hidden>
+        <span></span>
+        <a href="#rio"></a>
+      </div>
+      <div class="actor">
+        <Skater />
+      </div>
+      <button id="motion" hidden>
+        Sin movimiento
+      </button>
+    </div>
+  </div>
+</Layout>
+<script>
+  import '../journey';
+</script>
