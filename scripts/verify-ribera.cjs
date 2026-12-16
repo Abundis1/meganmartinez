@@ -89,7 +89,20 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
               scrollTo(0, ((document.querySelector('.journey').offsetHeight - innerHeight) * v) / 3),
             progress,
           );
-          await p.waitForTimeout(120);
+          // Wait for scroll, then for the animation frame scheduled by the scene.
+          await p.waitForFunction(
+            (v) =>
+              Math.abs(
+                scrollY - ((document.querySelector('.journey').offsetHeight - innerHeight) * v) / 3,
+              ) < 1,
+            progress,
+          );
+          await p.evaluate(
+            () =>
+              new Promise((resolve) =>
+                requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+              ),
+          );
           return p.evaluate(() => {
             const actor = document.querySelector('.actor');
             const rider = actor.querySelector('.rider');
@@ -103,6 +116,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
         };
         const river = await sample(1),
           glide = await sample(1.32);
+        console.log('river → stairs', width, river, glide);
         assert(glide[0] < river[0]);
         assert(river[2] < 0 && glide[2] < 0 && river[3] !== glide[3]);
         const top = await sample(1.66),
