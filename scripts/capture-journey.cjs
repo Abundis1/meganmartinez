@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
     await p.evaluate(() => document.fonts.ready);
     if (film)
       await p.addStyleTag({
-        content: '.transport, .fixed-foot a { visibility:hidden } .fixed-foot{justify-content:center}',
+        content: '.transport, .fixed-foot, .paseo nav, .continue { visibility:hidden } .paseo .logo small{display:inline;font-size:11px} .paseo .logo{gap:15px}',
       });
     const [start, len] = await p.evaluate(() => {
       let el = document.querySelector('.journey');
