@@ -20,7 +20,7 @@ function render() {
   const progress = 3 * clamp(scrollY / (3 * unit()));
   // Camera starts following before the rider reaches the edge of each stop.
   const pan =
-    ease((progress - 0.32) / 0.68) + ease((progress - 1.32) / 0.68) + ease((progress - 2.49) / 0.51);
+    ease((progress - 0.32) / 0.68) + ease((progress - 1.16) / 0.4) + ease((progress - 2.26) / 0.74);
   // The river is a single panorama underneath both the artwork and the stairs.
   variable('shore', 100 - 107 * clamp(pan) - 13 * clamp(pan - 1) - 85 * clamp(pan - 2) + 'vw');
   const next = Math.round(pan);
@@ -41,36 +41,38 @@ function render() {
   variable('truck', ease(progress / 0.72) * (portrait.matches ? 104 : 66) + 'vw');
   variable('wheel', progress * 940 + 'deg');
   variable('depth', -progress * 5 + 'vw');
-  variable('pave', -progress * 140 + 'vw');
+  const approach = ease((progress - 1.45) / 0.11);
+  const pick = ease((progress - 1.56) / 0.1);
+  const descent = clamp((progress - 1.66) / 0.34);
+  const exit = ease((progress - 2.26) / 0.74);
+  variable('pave', -(Math.min(progress, 1.56) * 140 + exit * 100) + 'vw');
+  variable('reveal', String(ease((progress - 1.65) / 0.32)));
+  variable('camera-y', -8 * approach + 5 * descent + '%');
+  variable('arrival', 10 * (1 - ease((progress - 1.65) / 0.32)) + 'vh');
+  const panel = scenes[2].querySelector<HTMLElement>('.panel')!;
+  panel.inert = progress < 1.72;
   variable('walk-end', 100 * clamp(pan - 1) * (pan <= 2 ? 1 : 0) + '%');
   variable('walk-start', (pan > 2 ? 100 * (1 - clamp(pan - 2)) : 0) + '%');
-  variable('rise', (portrait.matches ? 18 : 33) * (1 - ease((progress - 1.82) / 0.18)) + '%');
+  variable('rise', (portrait.matches ? 14 : 31) * (1 - approach) + '%');
   variable('focus', String(1 + 0.065 * Math.sin(progress * Math.PI)));
-  const pick = ease((progress - 2) / 0.11);
-  const descent = clamp((progress - 2.11) / 0.44);
-  const step = descent * 9;
+  const step = descent * 8;
   const lift = Math.sin(step * Math.PI);
-  const x =
-    14 +
-    54 * ease(progress / 0.86) -
-    58 * ease((progress - 1) / 0.93) +
-    40 * descent +
-    70 * ease((progress - 2.55) / 0.45);
+  // Hold the rider on the left while the path passes under the wheels.
+  const x = 14 + 6 * ease(progress / 0.65) + 28 * descent + 62 * exit;
   const compact = portrait.matches;
   const carve = Math.sin(progress * 24);
   const ride = 1 - pick;
-  const y =
-    87 -
-    (compact ? 15 : 31) * ease((progress - 1.82) / 0.18) +
-    (compact ? 16 : 32) * descent +
-    1.6 * carve * ride;
+  // Follow each tread, then transfer weight onto the next one.
+  const tread = (Math.floor(step) + ease(((step % 1) - 0.2) / 0.8)) / 8;
+  const drop = compact ? 14 : 31;
+  const y = 87 - drop * approach + drop * tread + 1.3 * carve * ride - Math.abs(lift) * 0.7;
   variable('arm', 26 * carve * ride + 15 * lift + 'deg');
   variable('deck', 2.5 * carve * ride + 'px');
   variable('roll', 1 + carve * 0.045 * ride + '');
   variable('swivel', carve * 10 * ride + 'deg');
   actor.style.left = x + '%';
   actor.style.top = y + '%';
-  actor.style.opacity = String(1 - ease((progress - 2.63) / 0.24));
+  actor.style.opacity = String(1 - ease((progress - 2.28) / 0.24));
   const swing = Math.sin(progress * 24 + 0.65) * ride;
   variable('tilt', swing * 13 - Math.sin(pick * Math.PI) * 34 + 'deg');
   variable('bend', Math.sin(pick * Math.PI) * 23 + swing * swing * 8 + '%');
@@ -81,9 +83,6 @@ function render() {
   variable('stride', lift * 21 + swing * 3 + 'deg');
   variable('foot-a', Math.min(0, lift) * 17 + carve * ride * 4 + '%');
   variable('foot-b', Math.min(0, -lift) * 17 - carve * ride * 4 + '%');
-  // Foreshorten the board as the skater turns without collapsing the silhouette.
-  const turn = ease((progress - 0.86) / 0.14) - ease((progress - 1.73) / 0.14);
-  variable('turn', String((turn > 0.5 ? -1 : 1) * (1 - 0.36 * Math.sin(turn * Math.PI))));
 }
 let flight = 0;
 function stopFlight() {
@@ -126,6 +125,7 @@ function mode(initial = false) {
   animated = !manual && !short.matches;
   journey.classList.toggle('animated', animated);
   controls.hidden = !animated;
+  if (!animated) scenes[2].querySelector<HTMLElement>('.panel')!.inert = false;
   motion.hidden = short.matches;
   motion.textContent = animated ? 'Sin movimiento' : 'Activar movimiento';
   scenes.forEach((s) => {
@@ -183,3 +183,24 @@ document.addEventListener('click', (e) => {
   }
 });
 mode(true);
+
+const cinema = document.querySelector<HTMLDialogElement>('#cinema')!;
+const movie = cinema.querySelector('video')!;
+const message = cinema.querySelector<HTMLElement>('#film-error')!;
+const watch = document.querySelector<HTMLButtonElement>('#watch')!;
+watch.onclick = () => {
+  stopFlight();
+  message.hidden = true;
+  cinema.showModal();
+  movie.src = innerWidth < innerHeight ? '/video/paseo-vertical.mp4' : '/video/paseo.mp4';
+  movie.play().catch(() => {
+    if (movie.error && cinema.open) message.hidden = false;
+  });
+};
+cinema.querySelector<HTMLButtonElement>('#end-film')!.onclick = () => cinema.close();
+cinema.onclose = () => {
+  movie.pause();
+  movie.removeAttribute('src');
+  movie.load();
+  watch.focus({ preventScroll: true });
+};

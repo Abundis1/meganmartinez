@@ -16,7 +16,10 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
       p.setDefaultTimeout(3000);
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message));
-      p.on('requestfailed', (r) => errors.push(r.url()));
+      p.on('requestfailed', (r) => {
+        if (r.resourceType()==='media' && r.failure()?.errorText==='net::ERR_ABORTED') return;
+        errors.push(r.url());
+      });
       await p.goto(url);
       await p.waitForTimeout(200);
       assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
@@ -79,6 +82,55 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
           );
         }
       } else assert.equal(await p.locator('[inert]').count(), 0);
+      if (reducedMotion === 'no-preference') {
+        const sample = async (progress) => {
+          await p.evaluate(
+            (v) =>
+              scrollTo(0, ((document.querySelector('.journey').offsetHeight - innerHeight) * v) / 3),
+            progress,
+          );
+          await p.waitForTimeout(120);
+          return p.evaluate(() => {
+            const actor = document.querySelector('.actor');
+            const rider = actor.querySelector('.rider');
+            return [
+              parseFloat(actor.style.left),
+              parseFloat(actor.style.top),
+              new DOMMatrix(getComputedStyle(rider).transform).a,
+              document.querySelector('.journey').style.getPropertyValue('--pave'),
+            ];
+          });
+        };
+        const river = await sample(1),
+          glide = await sample(1.32);
+        assert.equal(river[0], glide[0]);
+        assert(river[2] > 0 && glide[2] > 0 && river[3] !== glide[3]);
+        const top = await sample(1.66),
+          mid = await sample(1.83),
+          foot = await sample(2);
+        assert(top[1] < mid[1] && mid[1] < foot[1] && top[0] < foot[0]);
+        await sample(0);
+      }
+      const watch = p.locator('#watch');
+      const film = p.locator('#cinema video');
+      assert.equal(await film.getAttribute('src'), null);
+      const origin = await state();
+      await watch.tap();
+      await p.waitForFunction(() => document.querySelector('video').currentTime > 0.12, null, {
+        timeout: 12000,
+      });
+      assert.equal(
+        await film.getAttribute('src'),
+        width < height ? '/video/paseo-vertical.mp4' : '/video/paseo.mp4',
+      );
+      await snap('play');
+      if (width === 390) await p.locator('#end-film').tap();
+      else await p.keyboard.press('Escape');
+      await p.waitForFunction(
+        () =>
+          document.activeElement.id === 'watch' && !document.querySelector('video').hasAttribute('src'),
+      );
+      assert.equal((await state())[0], origin[0]);
       for (let n = 0; n < 4; n++) {
         const button = p.locator('[data-piece="' + n + '"]');
         if (n === 1) await p.locator('.continue').first().click();
@@ -90,7 +142,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
         await button.focus();
         const pos = await state();
         await p.keyboard.press('Enter');
-        await p.waitForSelector('dialog[open]');
+        await p.waitForSelector('#artwork[open]');
         await p.locator('.zoom').click();
         assert.equal(await p.locator('.zoom').getAttribute('aria-pressed'), 'true');
         await p.locator('.zoom').click();
@@ -109,7 +161,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
         }
         if (width === 390 && n === 3) await p.locator('.close').tap();
         else await p.keyboard.press('Escape');
-        await p.waitForSelector('dialog', { state: 'hidden' });
+        await p.waitForSelector('#artwork', { state: 'hidden' });
         assert(await button.evaluate((el) => document.activeElement === el));
         assert.equal((await state())[0], pos[0]);
       }

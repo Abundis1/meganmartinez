@@ -36,7 +36,7 @@ const { gallery = false } = Astro.props;
     <main id="contenido" tabindex="-1">
       <slot />
     </main>
-    <dialog aria-labelledby="title" aria-describedby="demo">
+    <dialog id="artwork" aria-labelledby="title" aria-describedby="demo">
       <form method="dialog">
         <button class="close" aria-label="Cerrar ficha">
           ×
@@ -69,7 +69,7 @@ const { gallery = false } = Astro.props;
     </dialog>
     <script>
       import { works, picture, alt, email } from '../catalog';
-      const dialog = document.querySelector('dialog')!;
+      const dialog = document.querySelector<HTMLDialogElement>('#artwork')!;
       const title = dialog.querySelector('h2')!;
       const zoom = dialog.querySelector<HTMLButtonElement>('.zoom')!;
       const img = zoom.querySelector('img')!;

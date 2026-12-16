@@ -406,7 +406,7 @@ button:hover span,
   left: 0;
   width: 121%;
   height: 100%;
-  transform: translateX(var(--shore, 100%));
+  transform: translate(var(--shore, 100%), var(--camera-y, 0%));
   mask-image: linear-gradient(to right, transparent, #000 5%);
 }
 .animated .land > .grove {
@@ -955,5 +955,113 @@ dt {
   nav {
     gap: 1.5vw;
     font-size: 11px;
+  }
+}
+
+/* The landing stays in view until the last step. */
+.animated #contacto .world {
+  transform: none;
+}
+.animated .steps {
+  transform-origin: 0 0;
+}
+.animated .riverbank {
+  overflow: visible;
+}
+.animated #contacto .panel {
+  opacity: var(--reveal);
+  translate: 0 var(--arrival);
+}
+.transport {
+  display: flex;
+  align-items: center;
+  position: fixed;
+  z-index: 5;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #392e23;
+  color: var(--paper);
+  border-radius: 12px 12px 0 0;
+}
+.transport #motion {
+  position: static;
+  transform: none;
+  padding: 0 10px;
+  border-radius: inherit;
+}
+#watch,
+#end-film {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+#watch svg {
+  width: 18px;
+}
+#watch {
+  color: #ffcd8b;
+  border-left: 1px solid #f6f1e846;
+}
+#watch:hover,
+#motion:hover,
+#end-film:hover {
+  color: #ffcd8b;
+  background: #59432e;
+}
+#cinema {
+  width: fit-content;
+  max-width: 96vw;
+  background: #211e19;
+  color: white;
+  max-height: 98dvh;
+}
+#cinema video {
+  display: block;
+  max-height: calc(96dvh - 50px);
+  width: auto;
+  max-width: 96vw;
+  min-width: min(300px, 94vw);
+  background: #141310;
+}
+.film-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-left: 16px;
+  font-size: 15px;
+}
+#end-film {
+  font-size: 26px;
+}
+#film-error {
+  padding: 1rem;
+}
+@media (max-width: 480px) {
+  .transport {
+    left: 47%;
+  }
+  .transport #motion {
+    max-width: 92px;
+    padding: 0 4px;
+  }
+  .foot {
+    padding-inline: 2vw;
+    letter-spacing: 0;
+    font-size: 10px;
+  }
+  .foot span {
+    max-width: 63px;
+  }
+  .foot a {
+    max-width: 78px;
+    text-align: right;
+  }
+}
+@media (max-height: 349px), (max-width: 299px) {
+  .transport {
+    left: 50%;
   }
 }

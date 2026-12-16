@@ -27,13 +27,23 @@ const server = http.createServer((req, res) => {
   const browser = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
   try {
     const mini = mode === 'compact';
+    const portrait = mode === 'vertical';
+    const film = portrait || mode === 'film';
     const p = await browser.newPage({
-      viewport: mini ? { width: 411, height: 549 } : { width: 1280, height: 720 },
-      deviceScaleFactor: mini ? 2 : 1,
+      viewport: portrait
+        ? { width: 390, height: 844 }
+        : mini
+          ? { width: 411, height: 549 }
+          : { width: 1280, height: 720 },
+      deviceScaleFactor: mini || portrait ? 2 : 1,
       reducedMotion: 'no-preference',
     });
     await p.goto('http://127.0.0.1:' + server.address().port + '/');
     await p.evaluate(() => document.fonts.ready);
+    if (film)
+      await p.addStyleTag({
+        content: '.transport, .fixed-foot a { visibility:hidden } .fixed-foot{justify-content:center}',
+      });
     const [start, len] = await p.evaluate(() => {
       let el = document.querySelector('.journey');
       return [el.offsetTop, el.offsetHeight - innerHeight];
@@ -60,7 +70,7 @@ const server = http.createServer((req, res) => {
         '-threads',
         '4',
         '-crf',
-        '17',
+        film ? '22' : '17',
         '-pix_fmt',
         'yuv420p',
         '-movflags',
@@ -72,20 +82,33 @@ const server = http.createServer((req, res) => {
     const done = once(codec, 'close');
     let last = -1,
       frame;
-    const stops = [
-      [0, 0],
-      [1, 0],
-      [6, 1],
-      [7, 1],
-      [12, 2],
-      [13, 2],
-      [18, 3],
-      [19, 3],
-      [23, 2],
-      [27, 1],
-      [31, 0],
-      [32, 0],
-    ];
+    const stops = film
+      ? [
+          [0, 0],
+          [1, 0],
+          [7, 1],
+          [8, 1],
+          [11.5, 1.56],
+          [12.5, 1.66],
+          [16, 2],
+          [18, 2],
+          [23, 3],
+          [25, 3],
+        ]
+      : [
+          [0, 0],
+          [1, 0],
+          [6, 1],
+          [7, 1],
+          [12, 2],
+          [13, 2],
+          [18, 3],
+          [19, 3],
+          [23, 2],
+          [27, 1],
+          [31, 0],
+          [32, 0],
+        ];
     for (let j = 0; j < stops.length - 1; j++) {
       const [t0, a] = stops[j],
         [t1, b] = stops[j + 1];

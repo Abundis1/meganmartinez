@@ -169,9 +169,37 @@ const captions = [
       <div class="actor">
         <Skater />
       </div>
-      <button id="motion" hidden>
-        Sin movimiento
-      </button>
+      <div class="transport">
+        <button id="motion" hidden>
+          Activar movimiento
+        </button>
+        <button
+          id="watch"
+          aria-label="Reproducir video del recorrido"
+          aria-haspopup="dialog"
+          title="Ver recorrido en video"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M4 2L16 9 4 16Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <dialog id="cinema" aria-labelledby="film-title" aria-describedby="film-summary">
+        <div class="film-bar">
+          <strong id="film-title">MM · Recorrido de muestra</strong>
+          <button type="button" id="end-film" aria-label="Cerrar video" autofocus>
+            ×
+          </button>
+        </div>
+        <video controls muted playsinline preload="none" aria-label="Recorrido de MM, sin audio"></video>
+        <p id="film-summary" class="sr">
+          En la avenida, el personaje patina junto al camión. Sigue el río, pasa bajo la obra suspendida
+          y recoge su tabla. Baja los escalones hasta el contacto y se muestran prints y fanzines.
+        </p>
+        <p id="film-error" hidden>
+          El video no está disponible. Puedes cerrar y seguir el recorrido manualmente.
+        </p>
+      </dialog>
     </div>
   </div>
 </Layout>

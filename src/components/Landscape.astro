@@ -225,16 +225,18 @@ const line = (n: number, x: number, y: number) =>
   )}
   {scene === 2 && (
     <g class="steps">
-      {count(11).map((i) => (
-        <g transform={'translate(' + i * 64 + ' ' + (404 + i * 29) + ')'}>
+      {count(9).map((i) => (
+        <g
+          transform={'translate(' + (i === 0 ? 0 : 288 + (i - 0.5) * 50.4) + ' ' + (432 + i * 31) + ')'}
+        >
           <rect width="1440" height="400" fill="#995e41" />
           <rect width="1440" height="11" fill="#ebbf87" />
         </g>
       ))}
-      <path fill="#dbac7c" d="M640 694H1440V800H640Z" />
-      <path d="M0 383L735 718V800H0Z" fill="#7c503a" />
+      <path fill="#dbac7c" d="M690 680H1440V800H690Z" />
+      <path d="M0 450H288L700 706V800H0Z" fill="#7c503a" />
       <path
-        d="M0 270L725 598M140 333V456M460 479V620M714 594V733"
+        d="M0 300H288L690 548H1440M240 300V453M490 425V580M690 548V707"
         fill="none"
         stroke="#38483b"
         stroke-width="8"
