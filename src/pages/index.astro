@@ -7,7 +7,7 @@ const ids = ['avenida', 'rio', 'contacto', 'ediciones'];
 
 const captions = [
   'Al pie del Cerro de la Silla, un personaje patina en RipStik por la banqueta junto al camión que lleva la primera pieza.',
-  'La banqueta sigue el cauce curvo del río. Una pieza flota entre los sabinos.',
+  'La banqueta gira hacia abajo a la derecha y vuelve hacia la izquierda junto al río. Una pieza flota entre los sabinos.',
   'El personaje recoge su tabla y baja las escaleras hacia el panel de contacto.',
   'A un lado, entre plantas, aparecen un print y un fanzine.',
 ];
@@ -16,152 +16,150 @@ const captions = [
 <Layout>
   <div class="journey">
     <div class="stage">
-      <svg class="horizon" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-        <use href="#horizon-0" />
-      </svg>
-      <svg class="riverbank" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
-        <use href="#grove-1" />
-      </svg>
-      {ids.map((id, i) => (
-        <section id={id} class="scene" aria-labelledby={'heading' + i} tabindex="-1">
-          <div class="world">
-            <Landscape scene={i} />
-          </div>
-          <p class="sr">{captions[i]}</p>
-          {i === 0 && (
-            <>
-              <div class="copy">
-                <small>01 / 04　·　Nuevo León</small>
-                <h1 id="heading0" aria-label="Una obra en movimiento.">
-                  Una obra en
-                  <br />
-                  <em>movimiento.</em>
-                </h1>
-                <a href="#rio" class="continue">
-                  Seguir el recorrido ↓
-                </a>
-              </div>
-              <div class="truck">
-                <svg viewBox="0 0 600 260" aria-hidden="true">
-                  <ellipse cx="304" cy="243" rx="294" ry="12" opacity=".24" />
-                  <path fill="#3d3830" d="M9 198H589V228H9Z" />
-                  <rect
-                    x="10"
-                    y="5"
-                    width="408"
-                    height="198"
-                    rx="5"
-                    fill="#ffebc4"
-                    stroke="#604b36"
-                    stroke-width="4"
-                  />
-                  <path
-                    fill="#ad4524"
-                    stroke="#4c372b"
-                    stroke-width="4"
-                    d="M426 218V46Q426 32 444 32H508Q525 32 531 50L560 138 586 148 590 215Z"
-                  />
-                  <path fill="#37463c" stroke="#f2bc83" stroke-width="4" d="M446 54H511L540 133H446Z" />
-                  <path fill="#94a79a" d="M450 58H505L450 122Z" />
-                  <path d="M444 152h20M431 174H587M6 190H412" stroke="#f4c884" stroke-width="6" />
-                  <rect x="568" y="181" width="21" height="13" fill="#fff1b8" />
-                  <rect x="558" y="208" width="40" height="14" fill="#403c34" />
-                  {[76, 152, 508].map((x) => (
-                    <g transform={'translate(' + x + ' 216)'}>
-                      <circle r="35" fill="#282922" />
-                      <circle r="21" fill="#b4a78a" />
-                      <circle r="12" fill="#574f41" />
-                      <path class="spoke" d="M-15 0H15M0 -15V15" stroke="#e2ceae" stroke-width="4" />
-                    </g>
-                  ))}
-                </svg>
-                <button
-                  class="billboard"
-                  data-piece="0"
-                  aria-haspopup="dialog"
-                  aria-label="Ver obra de muestra Herbario"
-                >
-                  <img src={picture(1)} alt={alt[1]} />
+      <div class="atlas">
+        <Landscape />
+        {ids.map((id, i) => (
+          <section id={id} class="scene" aria-labelledby={'heading' + i} tabindex="-1">
+            <p class="sr">{captions[i]}</p>
+            {i === 0 && (
+              <>
+                <div class="copy">
+                  <small>01 / 04　·　Nuevo León</small>
+                  <h1 id="heading0" aria-label="Una obra en movimiento.">
+                    Una obra en
+                    <br />
+                    <em>movimiento.</em>
+                  </h1>
+                  <a href="#rio" class="continue">
+                    Seguir el recorrido ↓
+                  </a>
+                </div>
+                <div class="truck">
+                  <svg viewBox="0 0 600 260" aria-hidden="true">
+                    <ellipse cx="304" cy="243" rx="294" ry="12" opacity=".24" />
+                    <path fill="#3d3830" d="M9 198H589V228H9Z" />
+                    <rect
+                      x="10"
+                      y="5"
+                      width="408"
+                      height="198"
+                      rx="5"
+                      fill="#ffebc4"
+                      stroke="#604b36"
+                      stroke-width="4"
+                    />
+                    <path
+                      fill="#ad4524"
+                      stroke="#4c372b"
+                      stroke-width="4"
+                      d="M426 218V46Q426 32 444 32H508Q525 32 531 50L560 138 586 148 590 215Z"
+                    />
+                    <path
+                      fill="#37463c"
+                      stroke="#f2bc83"
+                      stroke-width="4"
+                      d="M446 54H511L540 133H446Z"
+                    />
+                    <path fill="#94a79a" d="M450 58H505L450 122Z" />
+                    <path d="M444 152h20M431 174H587M6 190H412" stroke="#f4c884" stroke-width="6" />
+                    <rect x="568" y="181" width="21" height="13" fill="#fff1b8" />
+                    <rect x="558" y="208" width="40" height="14" fill="#403c34" />
+                    {[76, 152, 508].map((x) => (
+                      <g transform={'translate(' + x + ' 216)'}>
+                        <circle r="35" fill="#282922" />
+                        <circle r="21" fill="#b4a78a" />
+                        <circle r="12" fill="#574f41" />
+                        <path class="spoke" d="M-15 0H15M0 -15V15" stroke="#e2ceae" stroke-width="4" />
+                      </g>
+                    ))}
+                  </svg>
+                  <button
+                    class="billboard"
+                    data-piece="0"
+                    aria-haspopup="dialog"
+                    aria-label="Ver obra de muestra Herbario"
+                  >
+                    <img src={picture(1)} alt={alt[1]} />
+                    <span>Ver obra ↗</span>
+                  </button>
+                </div>
+              </>
+            )}
+            {i === 1 && (
+              <>
+                <div class="copy">
+                  <small>02 / 04　·　La ribera</small>
+                  <h2 id="heading1">
+                    Junto al <em>río.</em>
+                  </h2>
+                </div>
+                <button class="floating" data-piece="1" aria-haspopup="dialog">
+                  <img src={picture(2)} alt={alt[2]} />
                   <span>Ver obra ↗</span>
                 </button>
-              </div>
-            </>
-          )}
-          {i === 1 && (
-            <>
-              <div class="copy">
-                <small>02 / 04　·　La ribera</small>
-                <h2 id="heading1">
-                  Junto al <em>río.</em>
+              </>
+            )}
+            {i === 2 && (
+              <div class="panel">
+                <small>03 / 04　·　Contacto</small>
+                <h2 id="heading2">
+                  Hablemos
+                  <br />
+                  <em>de obra.</em>
                 </h2>
-              </div>
-              <button class="floating" data-piece="1" aria-haspopup="dialog">
-                <img src={picture(2)} alt={alt[2]} />
-                <span>Ver obra ↗</span>
-              </button>
-            </>
-          )}
-          {i === 2 && (
-            <div class="panel">
-              <small>03 / 04　·　Contacto</small>
-              <h2 id="heading2">
-                Hablemos
-                <br />
-                <em>de obra.</em>
-              </h2>
-              <strong id="reference">Consulta sobre obra</strong>
-              <p id="channel">El correo de contacto está por confirmar. Aún no se envían consultas.</p>
-              <a class="action" href="#ediciones">
-                Ver ediciones →
-              </a>
-            </div>
-          )}
-          {i === 3 && (
-            <>
-              <div class="copy">
-                <small>04 / 04　·　Ediciones</small>
-                <h2 id="heading3">
-                  Obra <em>para llevar.</em>
-                </h2>
-                <a class="continue" href="/portafolio/">
-                  Explorar portafolio ↗
+                <strong id="reference">Consulta sobre obra</strong>
+                <p id="channel">El correo de contacto está por confirmar. Aún no se envían consultas.</p>
+                <a class="action" href="#ediciones">
+                  Ver ediciones →
                 </a>
               </div>
-              <div class="shelf">
-                {[2, 3].map((n) => (
-                  <button data-piece={n} aria-haspopup="dialog">
-                    <img src={picture(n + 1)} alt={alt[n + 1]} />
-                    <span>{works[n].category} ↗</span>
-                  </button>
-                ))}
+            )}
+            {i === 3 && (
+              <>
+                <div class="copy">
+                  <small>04 / 04　·　Ediciones</small>
+                  <h2 id="heading3">
+                    Obra <em>para llevar.</em>
+                  </h2>
+                  <a class="continue" href="/portafolio/">
+                    Explorar portafolio ↗
+                  </a>
+                </div>
+                <div class="shelf">
+                  {[2, 3].map((n) => (
+                    <button data-piece={n} aria-haspopup="dialog">
+                      <img src={picture(n + 1)} alt={alt[n + 1]} />
+                      <span>{works[n].category} ↗</span>
+                    </button>
+                  ))}
+                </div>
+                <svg class="plant" viewBox="0 0 160 300" aria-hidden="true">
+                  {[0, 1, 2, 3, 4, 5, 6].map((j) => (
+                    <path
+                      d="M80 230Q55 50 80 5Q112 90 80 230"
+                      fill={j % 2 ? '#526134' : '#233e2d'}
+                      transform={'rotate(' + (j * 18 - 54) + ' 80 230)'}
+                    />
+                  ))}
+                  <path fill="#943d26" d="M23 200H135L120 290H42Z" />
+                  <path fill="#d07944" d="M20 190H140V210H20Z" />
+                </svg>
+              </>
+            )}
+            {i < 3 && (
+              <div class="still">
+                <Skater />
               </div>
-              <svg class="plant" viewBox="0 0 160 300" aria-hidden="true">
-                {[0, 1, 2, 3, 4, 5, 6].map((j) => (
-                  <path
-                    d="M80 230Q55 50 80 5Q112 90 80 230"
-                    fill={j % 2 ? '#526134' : '#233e2d'}
-                    transform={'rotate(' + (j * 18 - 54) + ' 80 230)'}
-                  />
-                ))}
-                <path fill="#943d26" d="M23 200H135L120 290H42Z" />
-                <path fill="#d07944" d="M20 190H140V210H20Z" />
-              </svg>
-            </>
-          )}
-          {i < 3 && (
-            <div class="still">
-              <Skater />
+            )}
+            <div class="foot">
+              <span>Maqueta · 0{i + 1}</span>
+              <a href={'#' + ids[(i + 1) % 4]}>
+                {['Al río ↓', 'Contacto ↓', 'Ediciones →', 'Volver al inicio ↑'][i]}
+              </a>
             </div>
-          )}
-          <div class="foot">
-            <span>Maqueta · 0{i + 1}</span>
-            <a href={'#' + ids[(i + 1) % 4]}>
-              {['Al río ↓', 'Contacto ↓', 'Ediciones →', 'Volver al inicio ↑'][i]}
-            </a>
-          </div>
-        </section>
-      ))}
-      <div class="pavement" aria-hidden="true"></div>
+          </section>
+        ))}
+      </div>
       <div class="fixed-foot foot" hidden>
         <span></span>
         <a href="#rio"></a>
@@ -193,7 +191,7 @@ const captions = [
         </div>
         <video controls muted playsinline preload="none" aria-label="Recorrido de MM, sin audio"></video>
         <p id="film-summary" class="sr">
-          En la avenida, el personaje patina junto al camión. Sigue el río, pasa bajo la obra suspendida
+          El personaje patina hacia la derecha junto al camión. Dobla hacia abajo, vuelve a la izquierda junto al río, pasa bajo la obra suspendida
           y recoge su tabla. Baja los escalones hasta el contacto y se muestran prints y fanzines.
         </p>
         <p id="film-error" hidden>

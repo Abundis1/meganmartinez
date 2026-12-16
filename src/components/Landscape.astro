@@ -1,5 +1,5 @@
 ---
-const { scene } = Astro.props;
+const scene = 0;
 let seed = 290;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const count = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -9,11 +9,11 @@ const line = (n: number, x: number, y: number) =>
     .join(' ');
 ---
 
-<svg class="land" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+<svg class="land" viewBox="0 0 1440 2400" preserveAspectRatio="none" aria-hidden="true">
   <defs>
     <linearGradient id={'sky' + scene} x2="0" y2="1">
-      <stop stop-color={scene === 1 ? '#bfd1ba' : '#f4e7c9'} />
-      <stop offset=".58" stop-color={scene === 1 ? '#f2dfb8' : '#ffc487'} />
+      <stop stop-color={'#f4e7c9'} />
+      <stop offset=".58" stop-color={'#ffc487'} />
       <stop offset="1" stop-color="#c58656" />
     </linearGradient>
     <linearGradient id={'stone' + scene} x2=".2" y2="1">
@@ -117,130 +117,102 @@ const line = (n: number, x: number, y: number) =>
       <path fill="#657255" d="M-200 409Q110 490 314 447T702 415T1075 396T1700 361V560H-200Z" />
     </g>
   </g>
-  {scene === 0 && (
-    <g>
-      {count(68).map((i) => (
-        <rect
-          x={i * 22}
-          y={Math.round(444 + rand() * 40)}
-          width="23"
-          height="56"
-          fill={i % 2 ? '#c5986c' : '#d9b489'}
-        />
-      ))}
-      <polygon points={'0 540 ' + line(241, 6, 468) + ' 1440 540'} fill="#46513a" />
-      <g stroke="#3b4130" fill="none" stroke-width="3">
-        <path d="M0 501H1440M0 508H1440" />
-        {count(21).map((i) => (
-          <path d={'M' + i * 74 + ' 497v22'} />
-        ))}
-      </g>
-      <path fill="#776252" d="M0 510H1440V800H0Z" />
-      <path stroke="#ead2a2" stroke-width="4" d="M0 517H1440M0 624H1440" />
-      <path stroke="#e4ba77" stroke-width="7" stroke-dasharray="99 61" d="M0 578H1440" />
-      {[60, 1360].map((x) => (
-        <path
-          transform={'translate(' + x + ' 514)'}
-          d="M0 0V-142Q0 -180 51 -177h18"
-          stroke="#47493a"
-          stroke-width="6"
-          fill="none"
-        />
-      ))}
+  <!-- The avenue, the river path and the stair landing share one coordinate system. -->
+  <defs>
+    <linearGradient id="bank" x2=".25" y2="1">
+      <stop stop-color="#9b9b55" />
+      <stop offset=".54" stop-color="#546c46" />
+      <stop offset="1" stop-color="#314834" />
+    </linearGradient>
+    <linearGradient id="water" x2=".75" y2=".4">
+      <stop stop-color="#94bcaa" />
+      <stop offset=".65" stop-color="#4b8980" />
+      <stop offset="1" stop-color="#276561" />
+    </linearGradient>
+    <path id="bend" d="M-100 779 C405 710 965 694 1030 937 S460 1065 -90 1189" />
+    <path
+      id="walk"
+      d="M-40 590 H1070 A175 175 0 0 1 1245 765 V1100 A195 195 0 0 1 1050 1295 H360 A145 145 0 0 0 215 1440 V1450"
+    />
+    <g id="grass">
+      <path fill="#465633" d="M0 0l-11 -22 12 13 1 -27 5 25 17 -10 -15 21Z" />
     </g>
-  )}
-  {(scene === 1 || scene === 2) && (
-    <g class="grove" id={'grove-' + scene}>
-      <path fill="#606b37" d="M0 392Q490 515 920 401T1440 348V800H0Z" />
-      <path fill="#c59962" d="M0 454Q531 340 1080 470T1020 761L0 800Z" />
-      <path
-        fill="#4c8274"
-        d="M0 463C610 364 1590 539 824 599S333 745 650 800H1440V629Q1476 351 0 455Z"
-      />
-      <path
-        fill="none"
-        stroke="#94b39a"
-        stroke-width="23"
-        d="M0 457C680 382 1610 537 1004 612S526 755 886 820"
-      />
-      {count(70).map(() => (
-        <path
-          stroke="#efdcad"
-          stroke-width="2"
-          opacity=".65"
-          d={
-            'M' +
-            Math.round(835 + rand() * 360) +
-            ' ' +
-            Math.round(473 + rand() * 93) +
-            'h' +
-            Math.round(rand() * 80)
-          }
-        />
-      ))}
-      {[
-        [-10, 454, 0.96],
-        [185, 453, 0.65],
-        [1250, 399, 0.74],
-        [1380, 468, 1.2],
-        [1132, 425, 0.83],
-        [70, 575, 1.27],
-      ].map(([x, y, s]) => (
-        <use href={'#tree' + scene} transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'} />
-      ))}
-      <g fill="#384e33">
-        {count(68).map(() => (
-          <path
-            transform={
-              'translate(' + Math.round(rand() * 650) + ' ' + (530 + Math.round(rand() * 62)) + ')'
-            }
-            d="M0 6l-8 -18 8 8 4 -20 2 18 13 -10 -8 22Z"
-          />
-        ))}
-      </g>
-      <path d="M0 579Q300 552 728 610T1440 632V810H0Z" fill="#5b6239" />
+  </defs>
+  <path fill="url(#bank)" d="M0 430H1440V2400H0Z" />
+  <polygon points={'0 460 ' + line(241, 6, 412) + ' 1440 460'} fill="#455536" />
+  <path d="M0 449H1440V539H0Z" fill="#706254" />
+  <path d="M0 458H1440M0 533H1440" stroke="#eed098" stroke-width="4" />
+  <path d="M0 494H1440" stroke="#ecd0a4" stroke-width="7" stroke-dasharray="96 72" />
+  <path d="M0 647C525 695 1230 534 1137 1021S610 1107 -20 1362Z" fill="#bf995f" />
+  <use href="#bend" fill="none" stroke="#e3c792" stroke-width="267" />
+  <use href="#bend" fill="none" stroke="url(#water)" stroke-width="237" />
+  {[-89, -72, 15, 50, 82].map((off, i) => (
+    <use
+      href="#bend"
+      y={off}
+      fill="none"
+      stroke={i % 2 ? '#f5e1b8' : '#97c5ac'}
+      stroke-width={i % 2 ? 2 : 9}
+      opacity=".57"
+      stroke-dasharray="160 25 28 100"
+    />
+  ))}
+  {count(85).map(() => (
+    <path
+      d={
+        'M' +
+        Math.round(rand() * 996) +
+        ' ' +
+        Math.round(775 + rand() * 75) +
+        'h' +
+        Math.ceil(rand() * 51)
+      }
+      stroke="#fff0c8"
+      stroke-width="2"
+      opacity=".55"
+    />
+  ))}
+  <path fill="#ac7b4f" d="M0 1362Q450 1510 1440 1270V2400H0Z" />
+  <path fill="#d6a875" d="M0 1470L1440 1340V2170H0Z" />
+  <path fill="#bb8154" d="M0 1480L1440 1350V1430L0 1560Z" />
+  <path d="M0 2055H1440V2400H0Z" fill="#e4bd88" />
+  <path d="M0 2115H1440M0 2220H1440" stroke="#bb8e64" stroke-width="4" />
+  <path fill="#657749" d="M0 998Q266 915 524 969T953 961Q1036 976 985 1014Q610 1086 0 1106Z" />
+  {count(84).map((i) => (
+    <use href="#grass" x={Math.round(i * 11 + rand() * 14)} y={Math.round(1006 + rand() * 34)} />
+  ))}
+  {count(44).map((i) => (
+    <use href="#grass" x={Math.round(540 + i * 20)} y={Math.round(1420 + rand() * 53)} />
+  ))}
+  <use href="#walk" fill="none" stroke="#624a34" stroke-width="120" y="13" />
+  <use href="#walk" fill="none" stroke="#f3d5a5" stroke-width="112" />
+  <use href="#walk" fill="none" stroke="#c89e6e" stroke-width="102" stroke-dasharray="3 105" />
+  <!-- Whole sabinos, including exposed roots, inside the landscape bounds. -->
+  {[
+    [600, 442, 0.35],
+    [1330, 442, 0.45],
+    [851, 1010, 0.58],
+    [966, 989, 0.42],
+    [1330, 1350, 0.44],
+    [99, 1080, 0.44],
+    [1297, 2105, 0.34],
+  ].map(([x, y, scale]) => (
+    <g transform={'translate(' + x + ' ' + y + ') scale(' + scale + ')'}>
+      <use class="cypress" href="#tree0" />
     </g>
-  )}
-  {scene === 3 && (
-    <g>
-      <path fill="#9b5839" d="M0 350H1440V800H0Z" />
-      <path fill="#be7852" d="M0 0H1440V170L0 660Z" />
-      <path fill="#f2c58b" d="M0 0H1190L0 534Z" />
-      <use href="#tree3" transform="translate(1300 630) scale(1.6)" />
+  ))}
+  <path fill="#795038" d="M55 1450H360L636 2055H329Z" />
+  {count(10).map((i) => (
+    <g transform={'translate(' + (62 + 27 * i) + ' ' + (1450 + 60 * i) + ')'}>
+      <path fill="#995f3f" d="M0 0H306L333 60H27Z" />
+      <path fill="#f5cf95" d="M0 0H306L320 25H14Z" />
+      <path d="M0 0H306" stroke="#fff0c1" stroke-width="3" />
     </g>
-  )}
-  {scene !== 2 && (
-    <g class="paving">
-      <path fill="#bc9272" d="M0 637H1440V800H0Z" />
-      <path fill="#ebc69a" d="M0 646H1440V742H0Z" />
-      <path
-        stroke="#987252"
-        stroke-width="2"
-        d={count(12)
-          .map((i) => 'M' + i * 140 + ' 646l' + (i - 5) * 37 + ' 96')
-          .join(' ')}
-      />
-      <path fill="#735849" d="M0 752H1440V800H0Z" />
-    </g>
-  )}
-  {scene === 2 && (
-    <g class="steps">
-      {count(9).map((i) => (
-        <g
-          transform={'translate(' + (i === 0 ? 0 : 288 + (i - 0.5) * 50.4) + ' ' + (432 + i * 31) + ')'}
-        >
-          <rect width="1440" height="400" fill="#995e41" />
-          <rect width="1440" height="11" fill="#ebbf87" />
-        </g>
-      ))}
-      <path fill="#dbac7c" d="M690 680H1440V800H690Z" />
-      <path d="M0 450H288L700 706V800H0Z" fill="#7c503a" />
-      <path
-        d="M0 300H288L690 548H1440M240 300V453M490 425V580M690 548V707"
-        fill="none"
-        stroke="#38483b"
-        stroke-width="8"
-      />
-    </g>
-  )}
+  ))}
+  <path
+    stroke="#384936"
+    stroke-width="9"
+    fill="none"
+    d="M45 1360L324 1971M45 1360V1450M138 1564V1654M231 1767V1857M324 1971V2061"
+  />
 </svg>

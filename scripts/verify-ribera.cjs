@@ -17,7 +17,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
       const errors = [];
       p.on('pageerror', (e) => errors.push(e.message));
       p.on('requestfailed', (r) => {
-        if (r.resourceType()==='media' && r.failure()?.errorText==='net::ERR_ABORTED') return;
+        if (r.resourceType() === 'media' && r.failure()?.errorText === 'net::ERR_ABORTED') return;
         errors.push(r.url());
       });
       await p.goto(url);
@@ -97,14 +97,14 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
               parseFloat(actor.style.left),
               parseFloat(actor.style.top),
               new DOMMatrix(getComputedStyle(rider).transform).a,
-              document.querySelector('.journey').style.getPropertyValue('--pave'),
+              document.querySelector('.atlas').getBoundingClientRect().top,
             ];
           });
         };
         const river = await sample(1),
           glide = await sample(1.32);
-        assert.equal(river[0], glide[0]);
-        assert(river[2] > 0 && glide[2] > 0 && river[3] !== glide[3]);
+        assert(glide[0] < river[0]);
+        assert(river[2] < 0 && glide[2] < 0 && river[3] !== glide[3]);
         const top = await sample(1.66),
           mid = await sample(1.83),
           foot = await sample(2);

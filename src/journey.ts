@@ -15,65 +15,69 @@ const clamp = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 const unit = () => (journey.offsetHeight - innerHeight) / 3;
 const variable = (key: string, value: string) => journey.style.setProperty('--' + key, value);
+const atlas = document.querySelector<HTMLElement>('.atlas')!;
+
+const path = document.querySelector<SVGPathElement>('#walk')!;
+const routeLength = path.getTotalLength();
+
 function render() {
   if (!animated) return;
-  const progress = 3 * clamp(scrollY / (3 * unit()));
-  // Camera starts following before the rider reaches the edge of each stop.
-  const pan =
-    ease((progress - 0.32) / 0.68) + ease((progress - 1.16) / 0.4) + ease((progress - 2.26) / 0.74);
-  // The river is a single panorama underneath both the artwork and the stairs.
-  variable('shore', 100 - 107 * clamp(pan) - 13 * clamp(pan - 1) - 85 * clamp(pan - 2) + 'vw');
-  const next = Math.round(pan);
+  const p = 3 * clamp(scrollY / (3 * unit()));
+  const exit = ease((p - 2.25) / 0.75);
+  const pick = ease((p - 1.53) / 0.11);
+  const descent = clamp((p - 1.64) / 0.36);
+  // Sample the actual pavement path. Slow down briefly at the river artwork.
+  const corner = 870 + (175 * Math.PI) / 2 + 335 + (195 * Math.PI) / 2;
+  const approach = corner + 360;
+  const distance =
+    p <= 1
+      ? 240 + (approach - 240) * (p + 0.12 * Math.sin(p * Math.PI))
+      : approach + (routeLength - approach) * ease((p - 1) / 0.53);
+  const point = path.getPointAtLength(distance);
+  const step = descent * 10;
+  const fraction = step - Math.floor(step);
+  const landing = Math.floor(step) + ease((fraction - 0.12) / 0.88);
+  const x = point.x + 27 * step + 95 * ease((p - 2.02) / 0.22);
+  const y = point.y + 60 * landing;
+
+  // Follow the same bank downward. Only the last stop travels sideways.
+  const eye =
+    590 + 60 * ease((p - 0.46) / 0.3) - 215 * ease((p - 1.21) / 0.32) + 175 * ease((p - 1.64) / 0.36);
+  const camera = point.y + 60 * step - eye;
+  variable('avenue-copy', String(1 - ease((p - 0.37) / 0.14)));
+  variable('river-copy', String(ease((p - 0.46) / 0.14)));
+  atlas.style.transform = 'translate3d(' + -exit * 100 + '%,' + -camera / 8 + '%,0)';
+  const next = exit >= 0.5 ? 3 : p >= 1.75 ? 2 : p >= 0.68 ? 1 : 0;
   const transfer = scenes.some((s, i) => i !== next && s.contains(document.activeElement));
   scenes.forEach((s, i) => {
-    s.style.transform = 'translate3d(' + 100 * (i - pan) + '%,0,0)';
-    s.style.opacity = String(clamp((1 - Math.abs(i - pan)) * 8));
     s.inert = i !== next;
   });
   active = next;
-  const link = scenes[next].querySelector<HTMLAnchorElement>('.foot a')!;
+  const link = scenes[active].querySelector<HTMLAnchorElement>('.foot a')!;
   if (jump.hash !== link.hash || !jump.textContent) {
     jump.href = link.hash;
     jump.textContent = link.textContent;
     indicator.textContent = 'Maqueta · 0' + (next + 1);
   }
   if (transfer) scenes[next].focus({ preventScroll: true });
-  variable('truck', ease(progress / 0.72) * (portrait.matches ? 104 : 66) + 'vw');
-  variable('wheel', progress * 940 + 'deg');
-  variable('depth', -progress * 5 + 'vw');
-  const approach = ease((progress - 1.45) / 0.11);
-  const pick = ease((progress - 1.56) / 0.1);
-  const descent = clamp((progress - 1.66) / 0.34);
-  const exit = ease((progress - 2.26) / 0.74);
-  variable('pave', -(Math.min(progress, 1.56) * 140 + exit * 100) + 'vw');
-  variable('reveal', String(ease((progress - 1.65) / 0.32)));
-  variable('camera-y', -8 * approach + 5 * descent + '%');
-  variable('arrival', 10 * (1 - ease((progress - 1.65) / 0.32)) + 'vh');
-  const panel = scenes[2].querySelector<HTMLElement>('.panel')!;
-  panel.inert = progress < 1.72;
-  variable('walk-end', 100 * clamp(pan - 1) * (pan <= 2 ? 1 : 0) + '%');
-  variable('walk-start', (pan > 2 ? 100 * (1 - clamp(pan - 2)) : 0) + '%');
-  variable('rise', (portrait.matches ? 14 : 31) * (1 - approach) + '%');
-  variable('focus', String(1 + 0.065 * Math.sin(progress * Math.PI)));
-  const step = descent * 8;
-  const lift = Math.sin(step * Math.PI);
-  // Hold the rider on the left while the path passes under the wheels.
-  const x = 14 + 6 * ease(progress / 0.65) + 28 * descent + 62 * exit;
-  const compact = portrait.matches;
-  const carve = Math.sin(progress * 24);
+  variable('truck', ease(p / 0.48) * (portrait.matches ? 108 : 68) + 'vw');
+  variable('wheel', p * 1400 + 'deg');
+  variable('reveal', String(ease((p - 1.61) / 0.33)));
+  variable('arrival', 12 * (1 - ease((p - 1.61) / 0.33)) + 'vh');
+
   const ride = 1 - pick;
-  // Follow each tread, then transfer weight onto the next one.
-  const tread = (Math.floor(step) + ease(((step % 1) - 0.2) / 0.8)) / 8;
-  const drop = compact ? 14 : 31;
-  const y = 87 - drop * approach + drop * tread + 1.3 * carve * ride - Math.abs(lift) * 0.7;
+  const carve = Math.sin(distance / 68);
+  const lift = Math.sin(step * Math.PI);
+  const turn = ease((distance - 1190) / 340) - ease((p - 1.48) / 0.15);
+  variable('turn', String((turn > 0.5 ? -1 : 1) * (1 - 0.28 * Math.sin(turn * Math.PI))));
+  actor.style.left = x / 14.4 - exit * 100 + '%';
+  actor.style.top = (y - camera) / 8 + 0.95 * carve * ride + 2 * descent - Math.abs(lift) * 0.7 + '%';
   variable('arm', 26 * carve * ride + 15 * lift + 'deg');
   variable('deck', 2.5 * carve * ride + 'px');
   variable('roll', 1 + carve * 0.045 * ride + '');
   variable('swivel', carve * 10 * ride + 'deg');
-  actor.style.left = x + '%';
-  actor.style.top = y + '%';
-  actor.style.opacity = String(1 - ease((progress - 2.28) / 0.24));
-  const swing = Math.sin(progress * 24 + 0.65) * ride;
+  const swing = Math.sin(distance / 68 + 0.65) * ride;
+
   variable('tilt', swing * 13 - Math.sin(pick * Math.PI) * 34 + 'deg');
   variable('bend', Math.sin(pick * Math.PI) * 23 + swing * swing * 8 + '%');
   variable('twist', carve * ride * 1.5 + 'deg');
@@ -125,7 +129,7 @@ function mode(initial = false) {
   animated = !manual && !short.matches;
   journey.classList.toggle('animated', animated);
   controls.hidden = !animated;
-  if (!animated) scenes[2].querySelector<HTMLElement>('.panel')!.inert = false;
+  if (!animated) atlas.style.transform = '';
   motion.hidden = short.matches;
   motion.textContent = animated ? 'Sin movimiento' : 'Activar movimiento';
   scenes.forEach((s) => {

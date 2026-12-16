@@ -130,53 +130,6 @@ h2 {
 em {
   color: #74361e;
 }
-.journey {
-  --height: max(670px, 100svh - var(--bar));
-}
-.animated {
-  height: 510svh;
-}
-.stage {
-  position: relative;
-  overflow: clip;
-}
-.animated .stage {
-  position: sticky;
-  top: var(--bar);
-  height: calc(100dvh - var(--bar));
-}
-.scene {
-  position: relative;
-  height: var(--height);
-  overflow: hidden;
-  isolation: isolate;
-  background: #f7dfb9;
-}
-.animated .scene {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  background: transparent;
-  overflow: visible;
-}
-.animated .scene .foot {
-  display: none;
-}
-.animated #avenida .world {
-  overflow: hidden;
-  transform-origin: right 78%;
-}
-.animated .scene:not(#avenida) .world {
-  left: -9%;
-  mask-image: linear-gradient(to right, transparent, #000 8.3%);
-}
-.animated .scene:not(#avenida):after {
-  left: -8%;
-  mask-image: linear-gradient(to right, transparent, #000 8%);
-}
-.animated .scene .truck {
-  clip-path: inset(-5px max(-5px, calc(var(--truck) - var(--edge, 57vw) + 100%)) -5px -5px);
-}
 .fixed-foot {
   z-index: 3;
 }
@@ -190,30 +143,6 @@ em {
   z-index: -1;
   background: radial-gradient(ellipse, #f5d5a5 10%, transparent 73%);
   pointer-events: none;
-}
-.world,
-.scene:after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.world {
-  z-index: -2;
-  transform: scale(var(--focus, 1));
-  transform-origin: center 78%;
-}
-.land {
-  height: 100%;
-}
-.distance {
-  transform: translateX(var(--depth, 0));
-}
-.scene:after {
-  content: '';
-  background: url(/grano.svg);
-  mix-blend-mode: multiply;
-  opacity: 0.37;
-  z-index: 2;
 }
 .still {
   position: absolute;
@@ -323,9 +252,6 @@ button:hover span,
 .animated .scene[inert] {
   pointer-events: none;
 }
-.animated .scene:not(:first-child) .steps {
-  translate: 6% var(--rise, 0%);
-}
 @media (max-width: 375px) {
   .fixed-foot {
     padding: 0 2vw;
@@ -393,55 +319,6 @@ button:hover span,
 .hold {
   transform-origin: 100% 0;
   transform: rotate(calc(-0.68 * var(--arm, 0deg)));
-}
-.riverbank,
-.horizon,
-.pavement {
-  display: none;
-}
-.animated .riverbank {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 121%;
-  height: 100%;
-  transform: translate(var(--shore, 100%), var(--camera-y, 0%));
-  mask-image: linear-gradient(to right, transparent, #000 5%);
-}
-.animated .land > .grove {
-  display: none;
-}
-.animated .horizon {
-  display: block;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: #e5b785;
-}
-
-.animated .land > .backdrop,
-.animated .paving {
-  display: none;
-}
-.animated .pavement {
-  display: block;
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 20.4%;
-  pointer-events: none;
-  background:
-    linear-gradient(#bc9272 0 6%, transparent 6% 64%, #bc9272 64% 70%, #735849 70%), url(/grano.svg),
-    repeating-linear-gradient(112deg, transparent 0 calc(14vw - 2px), #987252 calc(14vw - 2px) 14vw),
-    #ebc69a;
-  background-position:
-    0 0,
-    var(--pave) 0,
-    var(--pave) 0,
-    0 0;
-  clip-path: inset(0 var(--walk-end) 0 var(--walk-start));
 }
 .animated .torso {
   animation: breathe 4s ease-in-out infinite;
@@ -709,18 +586,8 @@ dt {
   .continue {
     margin-top: 6px;
   }
-  #avenida .land {
-    width: 148%;
-    margin-left: -36%;
-  }
-  .sun {
-    transform: translate(460px, 50px) scale(0.89, 0.45);
-  }
   #rio h2 {
     font-size: clamp(38px, 11vw, 74px);
-  }
-  .steps {
-    transform: translateY(35%) scaleY(0.65);
   }
   #contacto .still {
     bottom: 28%;
@@ -736,9 +603,6 @@ dt {
   }
   .actor {
     width: min(20vw, 13vh);
-  }
-  #avenida .distance {
-    transform: translate(var(--depth, 0), 5%) scaleY(0.92);
   }
   #rio .copy {
     left: 10%;
@@ -959,15 +823,6 @@ dt {
 }
 
 /* The landing stays in view until the last step. */
-.animated #contacto .world {
-  transform: none;
-}
-.animated .steps {
-  transform-origin: 0 0;
-}
-.animated .riverbank {
-  overflow: visible;
-}
 .animated #contacto .panel {
   opacity: var(--reveal);
   translate: 0 var(--arrival);
@@ -1063,5 +918,348 @@ dt {
 @media (max-height: 349px), (max-width: 299px) {
   .transport {
     left: 50%;
+  }
+}
+
+/* One continuous landscape. Each 800 SVG units is a viewport high. */
+.paseo {
+  --bar: 0px;
+}
+.paseo header {
+  position: fixed;
+  inset: 12px 3vw auto;
+  height: auto;
+  background: none;
+  border: 0;
+  padding: 0;
+  display: flex;
+  pointer-events: none;
+}
+.paseo header > * {
+  pointer-events: auto;
+}
+.paseo .logo,
+.paseo nav {
+  background: #fff5dfef;
+  border-radius: 32px;
+  padding: 0 18px;
+  box-shadow: 0 2px 12px #33221412;
+}
+.paseo .logo {
+  font-size: 30px;
+}
+.paseo nav {
+  gap: 2vw;
+  font-size: 15px;
+}
+.journey {
+  --unit: max(680px, 100svh);
+}
+.stage {
+  position: relative;
+  overflow: clip;
+  height: calc(3.8 * var(--unit));
+  isolation: isolate;
+}
+.animated {
+  height: 510svh;
+}
+.animated .stage {
+  height: 100dvh;
+  position: sticky;
+  top: 0;
+}
+.atlas {
+  height: var(--unit);
+  position: relative;
+}
+.animated .atlas {
+  height: 100%;
+  will-change: transform;
+}
+.land {
+  height: 300%;
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+}
+.atlas:after {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 300%;
+  background: url(/grano.svg);
+  opacity: 0.26;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.scene {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: none;
+  isolation: isolate;
+}
+#avenida {
+  overflow: hidden;
+}
+#avenida .copy {
+  top: 14%;
+  left: 6%;
+}
+#avenida .copy:before {
+  display: none;
+}
+#avenida h1 {
+  font-size: min(6.4vw, 11vh);
+}
+#avenida .truck {
+  bottom: 32%;
+  width: min(50vw, 90vh);
+}
+#avenida .still {
+  bottom: 26%;
+}
+#rio {
+  top: 80%;
+}
+#rio .copy {
+  top: 16%;
+  left: 9%;
+  max-width: 65%;
+}
+#rio .copy:before {
+  inset: -14px -20px;
+}
+#rio .floating {
+  top: 32%;
+  left: 16%;
+  width: min(28vw, 45vh);
+}
+#rio .still {
+  bottom: 18%;
+  left: 51%;
+}
+#contacto {
+  top: 180%;
+}
+#contacto .panel {
+  top: 14%;
+  left: 47%;
+  width: 43%;
+  max-width: 610px;
+  padding: min(4vw, 6vh);
+}
+#contacto .still {
+  bottom: 23%;
+  left: 25%;
+}
+#ediciones {
+  top: 280%;
+  background: linear-gradient(154deg, #f2c58b 0 37%, #c87e4f 37% 69%, #9b5839 69% 83%, #edc395 83%);
+}
+.animated #ediciones {
+  top: 180%;
+  left: 100%;
+  box-shadow: -25px 0 55px #402d1a24;
+}
+#ediciones .copy {
+  top: 18%;
+}
+.actor {
+  width: min(10vw, 17vh);
+}
+.animated .actor {
+  display: block;
+}
+.animated .scene .foot {
+  display: none;
+}
+.paseo .foot {
+  background: none;
+  padding: 0;
+  height: auto;
+  bottom: 14px;
+  left: 16px;
+  width: auto;
+}
+.foot span {
+  display: none;
+}
+.foot a,
+.transport {
+  border-radius: 25px;
+  box-shadow: 0 3px 16px #33201038;
+  background: #352b20;
+  color: #fff6e4;
+  padding: 0 18px;
+  min-height: 44px;
+  text-decoration: none;
+}
+.paseo .fixed-foot {
+  position: fixed;
+}
+.paseo .transport {
+  left: auto;
+  right: 16px;
+  bottom: 14px;
+  transform: none;
+  padding: 0 3px 0 6px;
+  overflow: hidden;
+}
+.paseo #motion {
+  background: transparent;
+}
+.paseo #motion:hover {
+  color: #ffcd8b;
+}
+.paseo .scene:not(#ediciones) .foot {
+  bottom: 22%;
+}
+.paseo #contacto .foot {
+  display: none;
+}
+.paseo #ediciones .foot {
+  bottom: 14px;
+}
+@media (max-aspect-ratio: 6/5), (max-width: 800px) {
+  .paseo .logo {
+    font-size: 23px;
+    padding-inline: 10px;
+  }
+  .paseo .logo small {
+    display: none;
+  }
+  .paseo nav {
+    padding: 0 10px;
+    gap: 2.2vw;
+    font-size: clamp(11px, 3.15vw, 15px);
+  }
+  .actor,
+  .still {
+    width: min(16vw, 12vh);
+  }
+  #avenida h1 {
+    font-size: min(12vw, 8vh);
+  }
+  #avenida .copy {
+    left: 7%;
+    top: 13%;
+    max-width: 90%;
+  }
+  #avenida .truck {
+    width: min(79vw, 56vh);
+    left: 17%;
+  }
+  #rio .copy {
+    left: 12%;
+    top: 15%;
+  }
+  #rio .floating {
+    width: min(49vw, 37vh);
+    left: 9%;
+    top: 32%;
+  }
+  #contacto .panel {
+    width: 60%;
+    left: 36%;
+    padding: 4vw;
+    top: 17%;
+  }
+  #contacto .panel h2 {
+    font-size: min(8vw, 5vh);
+  }
+  #contacto .panel p {
+    font-size: 15px;
+    line-height: 1.32;
+  }
+  #contacto .action {
+    padding: 8px;
+  }
+  #ediciones .copy {
+    top: 13%;
+  }
+  .paseo .transport {
+    right: 8px;
+  }
+  .paseo .foot {
+    left: 8px;
+  }
+  .foot a {
+    padding-inline: 10px;
+    max-width: 116px;
+  }
+}
+@media (max-height: 530px) {
+  #avenida .copy {
+    top: 18%;
+  }
+  #avenida .continue {
+    margin: 0;
+  }
+  #contacto .panel {
+    padding: 12px;
+    top: 17%;
+    width: 56%;
+    left: 41%;
+    font-size: 14px;
+  }
+  #contacto .panel h2 {
+    font-size: 7vh;
+  }
+  #rio .copy {
+    top: 20%;
+  }
+  #rio .floating {
+    top: 37%;
+  }
+  .actor {
+    width: 12vh;
+  }
+}
+.animated #avenida .copy {
+  opacity: var(--avenue-copy, 1);
+}
+.animated #rio .copy {
+  opacity: var(--river-copy, 0);
+}
+#rio .copy {
+  top: 18%;
+}
+#rio .floating {
+  top: 35%;
+}
+#contacto .panel {
+  width: 38%;
+  left: 47%;
+}
+@media (max-aspect-ratio: 6/5), (max-width: 800px) {
+  .cypress {
+    transform: scale(1.08, 0.66);
+  }
+  #contacto .panel {
+    left: 36%;
+    width: 60%;
+  }
+  #rio .copy {
+    top: 17%;
+  }
+  #rio .floating {
+    width: min(41vw, 34vh);
+    left: 12%;
+    top: 36%;
+  }
+}
+@media (max-height: 530px) {
+  #contacto .panel {
+    left: 41%;
+    width: 56%;
+  }
+}
+@media (max-aspect-ratio: 2/3) {
+  .cypress {
+    transform: scale(1.04, 0.48);
   }
 }

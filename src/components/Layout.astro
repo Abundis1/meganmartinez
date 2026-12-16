@@ -16,7 +16,7 @@ const { gallery = false } = Astro.props;
     />
     <title>{gallery ? 'Portafolio' : 'Una obra en movimiento'} · MM · Maqueta</title>
   </head>
-  <body>
+  <body class:list={{paseo: !gallery}}>
     <a class="skip" href="#contenido">
       Saltar al contenido
     </a>
