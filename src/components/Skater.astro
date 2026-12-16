@@ -1,14 +1,15 @@
 <svg viewBox="0 0 120 161" class="rider" aria-hidden="true">
   <ellipse cx="60" cy="154" rx="55" ry="5" fill="#422e23" opacity=".27" />
   <g class="board">
-    <circle cx="25" cy="150" r="6" fill="#272822" />
-    <circle cx="93" cy="150" r="6" fill="#272822" />
-    <path
-      d="M6 139Q24 132 49 139L66 140Q95 132 111 139L106 145H76L63 143H48L39 146H10Z"
-      fill="#273f35"
-      stroke="#da8d39"
-      stroke-width="2"
-    />
+    <g class="deck back">
+      <path d="M6 139Q24 132 49 139L49 145H10Z" fill="#273f35" stroke="#da8d39" stroke-width="2" />
+      <circle cx="25" cy="150" r="6" fill="#272822" />
+    </g>
+    <path stroke="#3f4237" stroke-width="5" d="M46 142H76" />
+    <g class="deck front">
+      <circle cx="93" cy="150" r="6" fill="#272822" />
+      <path d="M68 139Q95 132 111 139L106 145H68Z" fill="#273f35" stroke="#da8d39" stroke-width="2" />
+    </g>
   </g>
   {[0, 1].map((i) => (
     <g class={i ? 'leg right' : 'leg'}>
@@ -29,12 +30,16 @@
     </g>
   ))}
   <g class="torso" stroke="#302d24" stroke-width="3" stroke-linejoin="round">
-    <path d="M68 62L88 80 110 74" stroke-width="13" fill="none" />
-    <circle cx="109" cy="74" r="7" fill="#df9c62" />
+    <g class="reach">
+      <path d="M68 62L88 80 110 74" stroke-width="13" fill="none" />
+      <circle cx="109" cy="74" r="7" fill="#df9c62" />
+    </g>
     <path d="M41 50Q58 41 74 53L84 97Q55 103 27 94Z" fill="#c64924" />
-    <path d="M45 56L24 78 11 94" fill="none" stroke="#302d24" stroke-width="18" />
-    <path d="M44 55L24 78 12 91" stroke="#e06530" fill="none" stroke-width="13" />
-    <circle cx="10" cy="95" r="7" fill="#f4b376" />
+    <g class="hold">
+      <path d="M45 56L24 78 11 94" fill="none" stroke="#302d24" stroke-width="18" />
+      <path d="M44 55L24 78 12 91" stroke="#e06530" fill="none" stroke-width="13" />
+      <circle cx="10" cy="95" r="7" fill="#f4b376" />
+    </g>
     <path d="M36 40Q22 16 45 9T87 23L87 39Q78 56 53 53Z" fill="#f1b27c" />
     <path d="M32 33Q24 6 54 4Q80 1 86 16L93 20 62 25 59 42 47 52 35 46Z" fill="#292c26" />
     <path d="M34 26Q60 18 91 19" stroke="#75895c" />

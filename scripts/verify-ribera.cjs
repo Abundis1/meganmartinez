@@ -5,6 +5,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
   const b = await chromium.launch({ channel: process.env.BROWSER_CHANNEL || undefined });
   try {
     for (const [width, height, reducedMotion] of [
+      [411, 549, 'no-preference'],
       [390, 844, 'no-preference'],
       [1440, 900, 'no-preference'],
       [360, 740, 'reduce'],
@@ -48,7 +49,7 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
         );
       };
       await snap('avenida');
-      if (width === 390 || width === 360) await check();
+      if (width === 411 || width === 390 || width === 360) await check();
       await p.keyboard.press('Tab');
       assert(await p.locator('.skip').evaluate((el) => document.activeElement === el));
       await p.keyboard.press('Enter');
@@ -82,6 +83,10 @@ const url = process.env.MM_URL || 'http://localhost:4321/';
         const button = p.locator('[data-piece="' + n + '"]');
         if (n === 1) await p.locator('.continue').first().click();
         if (n === 2) await p.locator('nav a').nth(2).click();
+        if (n === 1 || n === 2) {
+          const id = n === 1 ? 'rio' : 'ediciones';
+          await p.waitForFunction((id) => document.activeElement.id === id, id);
+        }
         await button.focus();
         const pos = await state();
         await p.keyboard.press('Enter');

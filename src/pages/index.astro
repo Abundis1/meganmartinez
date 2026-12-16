@@ -16,6 +16,12 @@ const captions = [
 <Layout>
   <div class="journey">
     <div class="stage">
+      <svg class="horizon" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#horizon-0" />
+      </svg>
+      <svg class="riverbank" viewBox="0 0 1440 800" preserveAspectRatio="none" aria-hidden="true">
+        <use href="#grove-1" />
+      </svg>
       {ids.map((id, i) => (
         <section id={id} class="scene" aria-labelledby={'heading' + i} tabindex="-1">
           <div class="world">
@@ -155,6 +161,7 @@ const captions = [
           </div>
         </section>
       ))}
+      <div class="pavement" aria-hidden="true"></div>
       <div class="fixed-foot foot" hidden>
         <span></span>
         <a href="#rio"></a>
