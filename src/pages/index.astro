@@ -16,6 +16,7 @@ const demoProjectCount = projectsData.projects.length;
         <title>MM — Recorrido de obra · Maqueta</title>
     </head>
     <body>
+        <a class="skip-link" href="#inicio">Saltar al contenido</a>
         <header class="masthead">
             <a class="monogram" href="#inicio" aria-label="MM, inicio">MM<span>PORTAFOLIO · MAQUETA</span></a>
             <nav aria-label="Navegación principal"><a href="#recorrido">Recorrido</a><a href="#contacto">Contacto</a></nav>
@@ -34,14 +35,14 @@ const demoProjectCount = projectsData.projects.length;
             <p class="studio-sidebar-foot">Imágenes y datos marcados como demostración.</p>
         </aside>
 
-        <main id="inicio">
+        <main id="inicio" tabindex="-1">
             <section class="journey" id="recorrido" aria-label="Recorrido por el portafolio de MM">
                 <div class="journey-stage" id="journey-stage">
                     <div class="journey-track" id="journey-track">
                         <section class="journey-scene scene-road" aria-labelledby="hero-title" data-scene="01">
                             <div class="scene-sky" aria-hidden="true"><span class="scene-sun"></span><span class="mountain mountain-far"></span><span class="mountain mountain-near"></span><span class="road-ribbon"></span><span class="sidewalk sidewalk-road"></span></div>
                             <div class="scene-topline"><span>MM · PORTAFOLIO EN DESARROLLO</span><span>01 — LA AVENIDA</span></div><button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="false" hidden>Activar movimiento</button>
-                            <div class="hero-copy"><p class="overline"><span></span> ARTE · PAISAJE REGIOMONTANO · MAQUETA</p><h1 id="hero-title">Una obra<br />en movimiento<span>.</span></h1><p>Para curadores, coleccionistas y personas que buscan obra: descubre piezas, explora sus detalles y consulta opciones de adquisición.</p><a class="text-link" href="#obra-rio">Seguir el recorrido <span aria-hidden="true">↓</span></a></div>
+                            <div class="hero-copy"><p class="overline"><span></span> ARTE · PAISAJE REGIOMONTANO · MAQUETA</p><h1 id="hero-title">Una obra<br />en movimiento<span>.</span></h1><p class="hero-description">Para curadores, coleccionistas y personas que buscan obra: descubre piezas, explora sus detalles y consulta opciones de adquisición.</p><a class="text-link" href="#obra-rio">Seguir el recorrido <span aria-hidden="true">↓</span></a></div>
                             <div class="pedestrian pedestrian-first" aria-label="Personaje caminando"><span class="person-head"></span><span class="person-body"></span><span class="person-leg leg-a"></span><span class="person-leg leg-b"></span></div>
                             <div class="truck" id="truck" aria-label="Camión que promociona una obra de MM">
                                 <div class="truck-trailer"><span class="truck-brand">MM <small>OBRA EN TRÁNSITO</small></span><button class="truck-art art-slot" type="button" data-work="obra-01" aria-label="Abrir detalles de la obra de muestra promocionada por el camión"><img src="/images/muestra-01.svg" alt="Marcador ilustrativo de una obra; se reemplazará por una imagen aprobada" /><span>VER OBRA <b aria-hidden="true">↗</b></span></button></div>
