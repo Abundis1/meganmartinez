@@ -27,8 +27,26 @@ dialog::backdrop{background:#10291f99}#report{white-space:pre-line;overflow-wrap
 .rename{flex:none;color:#145043;background:transparent;text-decoration:underline;padding:6px;font-size:14px}
 .gallery{align-items:center;background:#e4e6dc;border-radius:12px}.gallery .photo{min-width:0;height:clamp(220px,65vw,350px)}
 summary{cursor:pointer}article details p{font-size:14px;margin:10px 0}
+
+[hidden]{display:none!important}
+#tabs{margin:14px 0;display:flex;gap:6px;overflow:auto;padding:3px}
+#tabs button{white-space:nowrap;font-size:14px;padding:10px 12px}
+#social{max-width:680px;margin:auto}#social form{margin:20px 0}
+#social h2{margin-bottom:6px}#social small{display:block}
+#socialMessage{position:sticky;top:0;z-index:1100;background:#f5f4eb;color:#144d40;font-weight:bold;padding:5px}
+#socialMessage:empty{display:none}#social article{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#social output{display:block;overflow-wrap:anywhere}#social p{white-space:pre-wrap;overflow-wrap:anywhere}
+#sendCopy{overflow-wrap:anywhere}#sendCopy input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
 </style>
 <header><strong>◒ Decidia</strong><small>Cuaderno de campo · Monterrey</small></header>
+<nav id="tabs" hidden><button data-page="local">Mi bitácora</button><button data-page="mine">Mis envíos</button><button data-page="wall">Muro</button><button data-page="profile">Perfil</button><button data-page="feedback">Opinión</button><button data-page="admin" hidden>Administrar</button></nav>
+<div id="socialMessage" role="status"></div><section id="social" hidden></section>
+<dialog id="sendCopy"><h2>Enviar copia privada</h2><p id="copyInfo"></p>
+<label>Título<input id="copyTitle" maxlength="120"></label>
+<label>Texto para compartir<textarea rows="4" maxlength="4000" id="copyBody"></textarea></label>
+<label id="geoLabel"><input id="includeGPS" type="checkbox"> Incluir ubicación para administración</label>
+<p>Solo tú y la administración verán esta copia. Si ya la enviaste, se actualizará y volverá a ser privada. Puedes publicarla después en Mis envíos.</p>
+<nav><button class="light" id="noCopy">Cancelar</button><button id="yesCopy">Enviar</button></nav><p role="status" id="copyStatus"></p></dialog>
 <main><section><h1>Nueva observación</h1>
 <form id="entry"><nav><label class="pick">Tomar foto<input hidden id="camera" type="file" accept="image/*" capture="environment"></label><label class="pick">Grabar video<input hidden id="videoCamera" type="file" accept="video/*" capture="environment"></label></nav>
 <label class="pick" style="margin-top:8px">＋ Elegir fotos y videos<input multiple hidden id="upload" type="file" accept="image/*,video/*"></label>
@@ -46,4 +64,4 @@ summary{cursor:pointer}article details p{font-size:14px;margin:10px 0}
 <label id="nameRow">Nombre del hallazgo combinado<input id="mergedName" maxlength="120" placeholder="Escribe un solo nombre"></label><label id="targetRow">Conservar como principal<select id="target"></select></label>
 <div id="moveRow"><label>Destino<select id="destination"></select></label><input id="newFolder" placeholder="Nombre del grupo" maxlength="60" aria-label="Nombre del grupo"></div>
 <p id="hint"></p><nav><button class="light" id="back">Cancelar</button><button id="apply">Confirmar</button></nav></dialog></section></main>
-<script src="leaflet/leaflet.js"></script><script src="exifr/full.umd.js"></script><script src="app.js?v=6"></script></html>
+<script src="leaflet/leaflet.js"></script><script src="exifr/full.umd.js"></script><script src="app.js?v=7"></script><script src="social.js?v=7"></script></html>

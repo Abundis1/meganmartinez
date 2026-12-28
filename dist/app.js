@@ -107,6 +107,7 @@ function draw(){
   const c=q.result
   if(c){
    const item=c.value,p=item.point
+   if(item.owner&&item.owner!==window.decUser?.id){c.continue();return}
    const when=item.date||item.created
    next.push({...item,key:c.key,when,day:dayKey(when),tags:item.tags||[]})
    c.continue();return
@@ -173,6 +174,9 @@ function render(){
    if(r.notes)add('p',r.notes)
    for(const note of r.entries||[]){add('small',note.at.toLocaleString('es-MX'));add('p',note.text)}
    for(const sound of sounds){const a=media('audio',sound);a.controls=true;a.preload='none'}
+   if(window.decUser){
+    const send=add('button','Enviar copia privada');send.className='light';send.onclick=()=>window.copyEvent(r)
+   }
    if(r.parts.length){
     const detail=add('details');add('summary','Detalles de la unión',detail)
     for(const v of [r,...r.parts])add('p',v.when.toLocaleString('es-MX')+(v.point?' · '+coord(v.point).map(n=>n.toFixed(5)).join(', '):''),detail)
@@ -241,7 +245,7 @@ el('entry').onsubmit=e=>{
   busy=false;resetForm();clearFilters();say(id?'Hallazgo actualizado.':'Guardada en este dispositivo.');draw()
  }
  if(!id){
-  store.add({...fields,file:photos[0],photos:photos.slice(1),date,created:at,clips,notes:text})
+  store.add({...fields,owner:window.decUser?.id||null,file:photos[0],photos:photos.slice(1),date,created:at,clips,notes:text})
  }else{
   const get=store.get(id)
   get.onsuccess=()=>{
@@ -290,6 +294,7 @@ el('back').onclick=()=>el('review').close()
 function review(action,items){
  if(busy||editing||rec||reading){say('Termina la edición antes de organizar.');el('msg').scrollIntoView();return}
  const join=action==='join',move=action==='move'
+ if(join&&new Set(items.map(r=>r.owner||0)).size>1){alert('Combina solo hallazgos del mismo perfil.');return}
  el('heading').textContent=join?'Juntar hallazgos':move?'Mover a grupo':'Deshacer unión'
  el('report').textContent=items.map(describe).join('\n')+'\n'+summary(items.flatMap(v=>[v.file,...v.photos]))+' · '+items.reduce((n,v)=>n+v.clips.length+Number(!!v.clip),0)+' audio(s)'
  el('nameRow').style.display=join?'block':'none'
