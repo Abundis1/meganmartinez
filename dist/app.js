@@ -8,20 +8,36 @@ let photos=[],clips=[],editing=null,rows=[],mode='day'
 function ready(){
  el('save').disabled=!db||(!editing&&!photos.length)||reading||busy||!!rec
  el('cancel').disabled=busy||reading||!!rec
- for(const id of ['camera','upload','clear'])el(id).disabled=reading||busy
+ for(const id of ['camera','videoCamera','upload','clear'])el(id).disabled=reading||busy
+}
+const isVideo=f=>f.type.startsWith('video/')||/\.(mp4|mov|m4v|webm|avi|3gp|mkv)$/i.test(f.name)
+function summary(files){
+ const n=files.filter(isVideo).length
+ return [files.length-n+' foto(s)',n+' video(s)'].join(' · ')
+}
+function setupVideo(n,f){
+ n.controls=true;n.playsInline=true;n.preload='metadata'
+ n.setAttribute('aria-label',f.name||'Video del hallazgo')
+ n.addEventListener('error',()=>{
+  const link=document.createElement('a')
+  link.href=n.src;link.download=f.name||'video'
+  link.textContent='Video incompatible con este navegador. Descargar original'
+  n.replaceWith(link)
+ },{once:true})
 }
 function draftMedia(tag,blob,parent){
  const n=document.createElement(tag)
  n.src=URL.createObjectURL(blob);draftUrls.push(n.src);n.controls=true
+ if(tag==='video')setupVideo(n,blob)
  n.className='photo';parent.append(n)
 }
 function previews(){
  el('draft').replaceChildren();el('voices').replaceChildren()
  draftUrls.forEach(u=>URL.revokeObjectURL(u));draftUrls=[]
  photos.forEach((f,i)=>{
-  draftMedia('img',f,el('draft'))
+  draftMedia(isVideo(f)?'video':'img',f,el('draft'))
   const b=document.createElement('button');b.type='button';b.className='light'
-  b.textContent='Quitar foto '+(i+1);b.onclick=()=>{if(reading||busy)return;photos.splice(i,1)
+  b.textContent=(isVideo(f)?'Quitar video ':'Quitar foto ')+(i+1);b.onclick=()=>{if(reading||busy)return;photos.splice(i,1)
    if(!editing&&!photos.length){date=null;if(point?.source==='GPS de foto')place(null)}
    previews();ready()}
   el('draft').append(b)
@@ -34,14 +50,16 @@ function place(p,source){
  el('info').textContent=p?source+' · '+p.map(n=>n.toFixed(5)).join(', '):'Sin ubicación. Toca el mapa o guarda sin punto.'
  if(p){marker=L.marker(p).addTo(map);map.setView(p,16)}
 }
-map.on('click',e=>{if((editing||photos.length)&&!reading&&!busy)place([e.latlng.lat,e.latlng.wrap().lng],'Manual');else say('Primero elige una foto.')})
+map.on('click',e=>{if((editing||photos.length)&&!reading&&!busy)place([e.latlng.lat,e.latlng.wrap().lng],'Manual');else say('Primero elige una foto o video.')})
 el('clear').onclick=()=>place(null)
-for(const name of ['camera','upload'])el(name).onchange=async e=>{
+for(const name of ['camera','videoCamera','upload'])el(name).onchange=async e=>{
 
- const files=Array.from(e.target.files);e.target.value=''
- if(!files.length||reading||busy)return
+ const files=Array.from(e.target.files).filter(f=>f.size&&(isVideo(f)||f.type.startsWith('image/')||/\.(jpg|jpeg|png|heic|webp|avif)$/i.test(f.name)));e.target.value=''
+ if(!files.length)return say('Selecciona fotos o videos válidos.')
+ if(reading||busy)return
  photos.push(...files);previews();reading=true;ready();say('Leyendo metadatos…')
  for(const f of files){
+  if(isVideo(f))continue
   if(point&&(date||editing))break
   try{
    const m=await exifr.parse(f,{gps:true,exif:true})
@@ -50,7 +68,7 @@ for(const name of ['camera','upload'])el(name).onchange=async e=>{
   }catch{}
  }
  if(!point)place(null)
- say(photos.length+' foto(s) por agregar');reading=false;ready()
+ say(summary(photos)+' por agregar');reading=false;ready()
 }
 el('mic').onclick=async()=>{
  if(rec){el('mic').disabled=true;rec.stop();return}
@@ -129,9 +147,9 @@ function render(){
    function media(tag,b,parent){const n=add(tag,'',parent);n.src=URL.createObjectURL(b);urls.push(n.src);return n}
    const images=[r.file,...(r.photos||[])],sounds=[r.clip,...(r.clips||[])].filter(Boolean)
    add('b',r.group+' #'+r.key+' · '+r.when.toLocaleString('es-MX'))
-   add('small',images.length+' foto(s) · '+sounds.length+' audio(s) · '+(r.tags.join(' · ')||'Sin etiqueta'))
+   add('small',summary(images)+' · '+sounds.length+' audio(s) · '+(r.tags.join(' · ')||'Sin etiqueta'))
    const gallery=add('div');gallery.className='gallery'
-   images.forEach((f,i)=>{const img=media('img',f,gallery);img.className='photo';img.alt=r.group+' '+(i+1);img.loading='lazy'})
+   images.forEach((f,i)=>{const img=media(isVideo(f)?'video':'img',f,gallery);if(isVideo(f))setupVideo(img,f);img.className='photo';img.alt=r.group+' '+(i+1);img.loading='lazy'})
    if(r.notes)add('p',r.notes)
    for(const note of r.entries||[]){add('small',note.at.toLocaleString('es-MX'));add('p',note.text)}
    for(const sound of sounds){const a=media('audio',sound);a.controls=true;a.preload='none'}
@@ -144,7 +162,7 @@ function render(){
       say('Guarda primero o quita el punto actual para elegir otro.');el('msg').scrollIntoView();return
      }
      place(coord(r.point),'Punto reutilizado')
-     say('Mismo punto que el hallazgo #'+r.key+'. Agrega una foto para guardar.')
+     say('Mismo punto que el hallazgo #'+r.key+'. Agrega una foto o video para guardar.')
      window.scrollTo(0,0)
     }
     const p=coord(r.point),id=p.join(',')
@@ -184,7 +202,7 @@ function edit(r){
  document.querySelector('h1').textContent='Hallazgo #'+r.key
  el('save').textContent='Guardar cambios';el('cancel').hidden=false
  place(r.point?coord(r.point):null,r.point?.source);ready()
- say('Se conservarán las fotos y notas anteriores.');window.scrollTo(0,0)
+ say('Se conservarán las fotos, videos y notas anteriores.');window.scrollTo(0,0)
 }
 el('cancel').onclick=()=>{resetForm();say('Edición cancelada.');render()}
 el('entry').onsubmit=e=>{
