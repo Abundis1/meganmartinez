@@ -101,23 +101,27 @@ function options(id,values){
  menu.value=values.includes(before)?before:''
 }
 function draw(){
- const next=[],zones=[]
+ const next=[]
  const q=db.transaction('items').objectStore('items').openCursor()
  q.onsuccess=()=>{
   const c=q.result
   if(c){
    const item=c.value,p=item.point
+   const when=item.date||item.created
+   next.push({...item,key:c.key,when,day:dayKey(when),tags:item.tags||[]})
+   c.continue();return
+  }
+  const zones=[]
+  rows=combine(next).map(r=>{
+   const p=r.point
    let zone='Sin ubicación'
    if(p){
     let anchor=zones.find(z=>map.distance(coord(z),coord(p))<=100)
     if(!anchor){anchor=p;zones.push(p)}
     zone='Zona '+(zones.indexOf(anchor)+1)+' · '+coord(anchor).map(n=>n.toFixed(4)).join(', ')
    }
-   const when=item.date||item.created
-   next.push({...item,key:c.key,when,day:dayKey(when),zone,tags:item.tags||[]})
-   c.continue();return
-  }
-  rows=combine(next).sort((a,b)=>b.when-a.when||b.key-a.key)
+   return {...r,zone}
+  }).sort((a,b)=>b.when-a.when||b.key-a.key)
   options('folder',rows.map(r=>r.folder))
   options('zone',rows.map(r=>r.zone))
   options('tag',rows.flatMap(r=>r.tags.length?r.tags:['Sin etiqueta']).sort())
@@ -131,6 +135,10 @@ function render(){
  const visible=rows.filter(r=>(!folder||folder===r.folder)&&(!day||day===r.day)&&(!zone||zone===r.zone)&&(!tag||(tag==='Sin etiqueta'?!r.tags.length:r.tags.includes(tag))))
  el('count').textContent='Mi bitácora · '+visible.length+' de '+rows.length
  if(!visible.length)list.textContent=rows.length?'Sin coincidencias. Cambia los filtros.':'Aquí aparecerán tus hallazgos.'
+ const quick=el('joinVisible')
+ quick.hidden=visible.length<2
+ quick.textContent='Juntar los '+visible.length+' hallazgos visibles'
+ quick.onclick=()=>review('join',visible)
  const sections=new Map(),markers=new Map()
  for(const r of visible){
   const keys=mode==='tag'?(tag?[tag]:r.tags.length?r.tags:['Sin etiqueta']):[r[mode]]
@@ -153,7 +161,7 @@ function render(){
    check.onchange=()=>{if(check.checked)chosen.add(r.key);else chosen.delete(r.key);syncSelection()}
    add('span','Seleccionar #'+r.key,label)
    add('small',r.folder+(r.parts.length?' · Incluye '+r.parts.map(v=>'#'+v.key).join(', '):''))
-   add('b',r.group+' #'+r.key+' · '+r.when.toLocaleString('es-MX'))
+   add('b',(r.title||r.group+' #'+r.key)+' · '+r.when.toLocaleString('es-MX'))
    add('small',summary(images)+' · '+sounds.length+' audio(s) · '+(r.tags.join(' · ')||'Sin etiqueta'))
    const gallery=add('div');gallery.className='gallery'
    images.forEach((f,i)=>{const img=media(isVideo(f)?'video':'img',f,gallery);if(isVideo(f))setupVideo(img,f);img.className='photo';img.alt=r.group+' '+(i+1);img.loading='lazy'})
@@ -165,7 +173,7 @@ function render(){
     for(const v of r.parts)add('p',describe(v),detail)
     const undo=add('button','Deshacer unión');undo.className='light';undo.onclick=()=>review('undo',[r])
    }
-   add('button','＋ Agregar al hallazgo').onclick=()=>edit(r)
+   add('button','Editar / agregar al hallazgo').onclick=()=>edit(r)
    if(r.point){
     const reuse=add('button','Nuevo hallazgo aquí')
     reuse.className='light'
@@ -184,7 +192,7 @@ function render(){
     }
     const links=markers.get(id)
     if(!links.querySelector('[data-id="'+r.key+'"]')){
-     const link=add('button',r.group+' #'+r.key,links);link.dataset.id=r.key;link.onclick=()=>card.scrollIntoView()
+     const link=add('button',(r.title||r.group+' #'+r.key),links);link.dataset.id=r.key;link.onclick=()=>card.scrollIntoView()
     }
     const b=add('button','Ver en mapa · '+r.point.source);b.className='light'
     b.onclick=()=>{map.setView(p,17);el('map').scrollIntoView()}
@@ -207,10 +215,10 @@ function resetForm(){
  el('save').textContent='Guardar observación';el('mic').textContent='● Nota de voz';el('cancel').hidden=true;ready()
 }
 function edit(r){
- if(busy||reading||rec||editing||point||photos.length||clips.length||el('notes').value||el('tags').value){
+ if(busy||reading||rec||editing||point||photos.length||clips.length||el('eventName').value||el('notes').value||el('tags').value){
   say('Termina la captura actual antes de abrir otro hallazgo.');el('msg').scrollIntoView();return
  }
- editing=r.key;el('group').value=r.group;el('tags').value=r.ownTags.join(', ')
+ editing=r.key;el('eventName').value=r.title||'';el('group').value=r.group;el('tags').value=r.ownTags.join(', ')
  document.querySelector('h1').textContent='Hallazgo #'+r.key
  el('save').textContent='Guardar cambios';el('cancel').hidden=false
  place(r.point?coord(r.point):null,r.point?.source);ready()
@@ -221,7 +229,7 @@ el('entry').onsubmit=e=>{
  e.preventDefault();if(el('save').disabled)return
  busy=true;ready()
  const tx=db.transaction('items','readwrite'),store=tx.objectStore('items')
- const fields={point,group:el('group').value,tags:tagsOf(el('tags').value)}
+ const fields={title:el('eventName').value.trim(),point,group:el('group').value,tags:tagsOf(el('tags').value)}
  const text=el('notes').value.trim(),at=new Date(),id=editing
  tx.onabort=()=>{busy=false;ready();say('No se pudo guardar. Comprueba el espacio disponible.')}
  tx.oncomplete=()=>{
@@ -253,7 +261,7 @@ function combine(all){
  function descendants(r){return (children.get(r.key)||[]).flatMap(v=>[v,...descendants(v)])}
  return all.filter(r=>!r.mergedInto).map(r=>{
   const parts=descendants(r)
-  return {...r,parts,ownTags:r.tags,
+  return {...r,point:r.point||parts.find(v=>v.point)?.point||null,parts,ownTags:r.tags,
    tags:[...new Set([r,...parts].flatMap(v=>v.tags))],
    photos:[...(r.photos||[]),...parts.flatMap(v=>[v.file,...(v.photos||[])])],
    clips:[...(r.clips||[]),...parts.flatMap(v=>[v.clip,...(v.clips||[])].filter(Boolean))],
@@ -261,7 +269,7 @@ function combine(all){
  })
 }
 function describe(r){
- return r.group+' #'+r.key+' · '+r.when.toLocaleString('es-MX')+' · '+r.folder+' · '+(r.point?coord(r.point).map(v=>v.toFixed(5)).join(', '):'Sin ubicación')
+ return (r.title||r.group+' #'+r.key)+' · '+r.when.toLocaleString('es-MX')+' · '+r.folder+' · '+(r.point?coord(r.point).map(v=>v.toFixed(5)).join(', '):'Sin ubicación')
 }
 function syncSelection(){
  for(const id of chosen)if(!rows.some(r=>r.key===id))chosen.delete(id)
@@ -279,17 +287,24 @@ function review(action,items){
  const join=action==='join',move=action==='move'
  el('heading').textContent=join?'Juntar hallazgos':move?'Mover a grupo':'Deshacer unión'
  el('report').textContent=items.map(describe).join('\n')+'\n'+summary(items.flatMap(v=>[v.file,...v.photos]))+' · '+items.reduce((n,v)=>n+v.clips.length+Number(!!v.clip),0)+' audio(s)'
+ el('nameRow').style.display=join?'block':'none'
+ el('mergedName').value=items.find(v=>v.title)?.title||''
+ el('mergedName').setCustomValidity('')
+ el('mergedName').oninput=()=>el('mergedName').setCustomValidity('')
  el('targetRow').hidden=!join;el('targetRow').style.display=join?'block':'none'
  el('moveRow').hidden=!move
  el('target').replaceChildren(...items.map(v=>new Option(describe(v),v.key)))
+ if(join)el('target').value=(items.find(v=>v.point)||items[0]).key
  const dest=el('destination')
  dest.replaceChildren(new Option('Crear grupo…',''),new Option('Sin grupo',ungrouped),...[...new Set(rows.map(r=>r.folder))].filter(v=>v!==ungrouped).map(v=>new Option(v,v)))
  dest.onchange=()=>el('newFolder').hidden=!!dest.value
  el('newFolder').value='';dest.onchange()
- el('hint').textContent=join?'Se usará la fecha, ubicación, tipo y grupo del principal. Se reunirán fotos, videos, notas y etiquetas. Puedes deshacer la unión.':move?'Cada hallazgo conservará su fecha, posición y contenido.':'Se separarán los hallazgos de la última unión. Las adiciones posteriores permanecerán en el principal.'
+ el('hint').textContent=join?'Se conservarán la fecha, tipo y grupo del principal. Si no tiene ubicación, se usará la de otro registro. Puedes deshacer la unión.':move?'Cada hallazgo conservará su fecha, posición y contenido.':'Se separarán los hallazgos de la última unión. Las adiciones posteriores permanecerán en el principal.'
  el('apply').onclick=()=>{
   const folder=dest.value||el('newFolder').value.trim()
   if(move&&!folder){el('newFolder').focus();return}
+  const title=el('mergedName').value.trim()
+  if(join&&!title){el('mergedName').setCustomValidity('Escribe un nombre para el hallazgo.');el('mergedName').reportValidity();return}
   const primary=+el('target').value
   const ids=action==='undo'?items[0].parts.filter(v=>v.mergedInto===primary).map(v=>v.key):items.map(v=>v.key)
   const tx=db.transaction('items','readwrite'),store=tx.objectStore('items')
@@ -300,7 +315,7 @@ function review(action,items){
     const r=req.result
     if(!r||(action==='undo'?r.mergedInto!==primary:r.mergedInto)){tx.abort();return}
     if(move)r.folder=folder
-    else if(join){if(id===primary)return;r.mergedInto=primary;r.batch=batch}
+    else if(join){if(id===primary)r.title=title;else{r.mergedInto=primary;r.batch=batch}}
     else{if(r.batch!==lastBatch)return;delete r.mergedInto;delete r.batch}
     store.put(r,id)
    }
@@ -309,7 +324,7 @@ function review(action,items){
   tx.onabort=()=>{el('apply').disabled=false;el('hint').textContent='No se aplicaron cambios. Recarga y revisa el espacio disponible.'}
   tx.oncomplete=()=>{
    el('apply').disabled=false;el('review').close();chosen.clear();clearFilters()
-   el('feedback').textContent=move?'Destino: '+folder:join?'Unidos en el hallazgo #'+primary:'Unión deshecha.'
+   el('feedback').textContent=move?'Destino: '+folder:join?'Unidos en «'+title+'»':'Unión deshecha.'
    if(move)document.querySelector('[data-mode=folder]').click()
    draw();el('count').scrollIntoView()
   }
