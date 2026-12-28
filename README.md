@@ -10,3 +10,9 @@ Versión inicial privada. Publicar solo dist como sitio estático HTTPS. Para Re
 4. Añadir sincronización autenticada, respaldo y revisión de observaciones sin GPS. Validar todo cambio de proveedor con la misma observación de prueba.
 
 Referencias para diseño futuro: https://api.inaturalist.org/ · https://operations.osmfoundation.org/policies/tiles/ · https://developers.google.com/maps/documentation/javascript/
+
+## Bitácora v2
+
+La base local decidia conserva la versión 1 y las claves de items. Cada guardado de edición añade fotos, audios y una nota de texto sin reemplazar medios anteriores. Los campos de grupo, etiquetas y punto son editables. Transcripción de voz pendiente para una versión posterior, sin envío de audio a servicios externos.
+
+Se agrupa por día local de captura (o registro si falta la fecha), por etiqueta o por proximidad a la primera observación de cada zona (100 m). Un hallazgo con varias etiquetas aparece en cada grupo correspondiente. Los filtros se combinan y afectan al mapa. Nuevo hallazgo aquí reutiliza explícitamente el punto seleccionado.
