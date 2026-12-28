@@ -13,6 +13,15 @@ nav button[aria-pressed=true]{background:#144d40;color:white}
 h3{padding:9px 12px;background:#e4e9cf;border-radius:9px;font-size:16px}
 article p{white-space:pre-wrap;margin:0}button{font-size:15px}
 #cancel{margin-top:10px;width:100%}#cancel[hidden]{display:none}
+
+#modes{flex-wrap:wrap}#modes button{padding:10px 6px;font-size:14px}
+#actions{position:sticky;bottom:8px;z-index:1010;padding:12px;background:#fff;border:1px solid #a7baab;border-radius:14px;box-shadow:0 4px 16px #1232}
+#actions nav{flex-wrap:wrap}#actions button{padding:9px;font-size:14px}
+.choose{display:flex;align-items:center;gap:8px;cursor:pointer}
+.choose input{width:22px;height:22px;margin:0;accent-color:#144d40}
+article:has(:checked){background:#e1ecdf;padding:10px;border-radius:12px}
+dialog{width:min(94%,460px);border:0;border-radius:18px;color:inherit}
+dialog::backdrop{background:#10291f99}#report{white-space:pre-line;overflow-wrap:anywhere}
 </style>
 <header><strong>◒ Decidia</strong><small>Cuaderno de campo · Monterrey</small></header>
 <main><section><h1>Nueva observación</h1>
@@ -20,11 +29,16 @@ article p{white-space:pre-wrap;margin:0}button{font-size:15px}
 <label class="pick" style="margin-top:8px">＋ Elegir fotos y videos<input multiple hidden id="upload" type="file" accept="image/*,video/*"></label>
 <small>Puedes seleccionar varios a la vez. Los videos ocupan espacio en este dispositivo.</small>
 <p id="info">El GPS se lee de las fotos. Si falta, toca el mapa para marcar el lugar.</p><div id="draft"></div>
-<label>Grupo<select id="group"><option>Ave</option><option>Planta</option><option>Otro hallazgo</option></select></label>
+<label>Tipo<select id="group"><option>Ave</option><option>Planta</option><option>Otro hallazgo</option></select></label>
 <label>Etiquetas<input id="tags" placeholder="arroyo, garza, puente"></label><label>Nota de texto<textarea rows="3" id="notes" placeholder="Nombre, aspecto o comportamiento…"></textarea></label>
 <nav><button type="button" class="light" id="mic">● Nota de voz</button><button type="button" id="clear" class="light">Quitar punto</button></nav>
 <div id="voices"></div><p role="status" id="msg"></p><button id="save" disabled>Guardar observación</button>
 <button type="button" class="light" id="cancel" hidden>Cancelar edición</button></form><p><small>Los registros se guardan solo en este navegador. Borrar sus datos los elimina. El mapa consulta OpenStreetMap para la zona visible.</small></p></section>
-<section><div id="map"></div><h2 id="count">Mi bitácora</h2><nav id="modes"><button data-mode="day" aria-pressed="true">Fecha</button><button data-mode="zone" aria-pressed="false">Ubicación</button><button data-mode="tag" aria-pressed="false">Etiqueta</button></nav>
-<div id="filters"><label>Día<input type="date" id="day"></label><label>Zona · 100 m<select id="zone"></select></label><label>Etiqueta<select id="tag"></select></label><button id="reset" class="light">Limpiar filtros</button></div><div id="records"></div></section></main>
-<script src="leaflet/leaflet.js"></script><script src="exifr/full.umd.js"></script><script src="app.js?v=3"></script></html>
+<section><div id="map"></div><h2 id="count">Mi bitácora</h2><nav id="modes"><button data-mode="day" aria-pressed="true">Fecha</button><button data-mode="zone" aria-pressed="false">Ubicación</button><button data-mode="tag" aria-pressed="false">Etiqueta</button><button data-mode="folder" aria-pressed="false">Grupo</button></nav>
+<div id="filters"><label>Día<input type="date" id="day"></label><label>Zona · 100 m<select id="zone"></select></label><label>Etiqueta<select id="tag"></select></label><label>Grupo<select id="folder"></select></label><button id="reset" class="light">Limpiar filtros</button></div><p id="feedback" role="status"></p><div id="records"></div>
+<div id="actions" hidden><b id="total"></b><nav><button id="join">Juntar</button><button id="move">Mover a grupo</button><button class="light" id="unpick">Cancelar</button></nav></div>
+<dialog id="review"><h2 id="heading"></h2><div id="report"></div>
+<label id="targetRow">Conservar como principal<select id="target"></select></label>
+<div id="moveRow"><label>Destino<select id="destination"></select></label><input id="newFolder" placeholder="Nombre del grupo" maxlength="60" aria-label="Nombre del grupo"></div>
+<p id="hint"></p><nav><button class="light" id="back">Cancelar</button><button id="apply">Confirmar</button></nav></dialog></section></main>
+<script src="leaflet/leaflet.js"></script><script src="exifr/full.umd.js"></script><script src="app.js?v=4"></script></html>

@@ -19,3 +19,7 @@ Se agrupa por día local de captura (o registro si falta la fecha), por etiqueta
 
 ## Multimedia v3
 El selector admite lotes mixtos de fotos y videos. file y photos conservan el orden de los archivos originales en IndexedDB. Solo se extrae GPS de fotos. Para video sin foto usar el mapa. La reproducción depende de los códecs del navegador.
+
+## Organización v4
+
+Marcar uno o más registros para moverlos a un grupo personalizado. Con dos o más, Juntar permite elegir el principal y reunir los medios, las notas y las etiquetas. El punto y la fecha que aparecen son los del principal. Las uniones son relaciones reversibles mediante mergedInto y batch en IndexedDB. Deshacer separa el último lote y conserva las adiciones posteriores en el principal. Los originales enlazados mantienen su grupo anterior. Sin transcripción automática.
