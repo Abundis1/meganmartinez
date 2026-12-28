@@ -156,24 +156,29 @@ function render(){
    function add(tag,s,parent=card){const n=document.createElement(tag);n.textContent=s||'';parent.append(n);return n}
    function media(tag,b,parent){const n=add(tag,'',parent);n.src=URL.createObjectURL(b);urls.push(n.src);return n}
    const images=[r.file,...(r.photos||[])],sounds=[r.clip,...(r.clips||[])].filter(Boolean)
-   const label=add('label');label.className='choose'
+   const heading=add('div');heading.className='cardTitle'
+   const label=add('label','',heading);label.className='choose'
    const check=add('input','',label);check.type='checkbox';check.dataset.key=r.key;check.checked=chosen.has(r.key)
    check.onchange=()=>{if(check.checked)chosen.add(r.key);else chosen.delete(r.key);syncSelection()}
-   add('span','Seleccionar #'+r.key,label)
-   add('small',r.folder+(r.parts.length?' · Incluye '+r.parts.map(v=>'#'+v.key).join(', '):''))
-   add('b',(r.title||r.group+' #'+r.key)+' · '+r.when.toLocaleString('es-MX'))
-   add('small',summary(images)+' · '+sounds.length+' audio(s) · '+(r.tags.join(' · ')||'Sin etiqueta'))
+   check.setAttribute('aria-label','Seleccionar '+eventTitle(r))
+   add('b',eventTitle(r),heading)
+   const rename=add('button','Editar nombre',heading);rename.className='rename';rename.onclick=()=>renameEvent(r)
+   const videos=images.filter(isVideo).length
+   const stamp=r.when.toLocaleString('es-MX',{...(mode==='day'?{}:{day:'numeric',month:'short',year:'numeric'}),hour:'2-digit',minute:'2-digit'})
+   add('small',[stamp,countText(images.length-videos,'foto'),countText(videos,'video'),countText(sounds.length,'audio')].filter(Boolean).join(' · '))
+   const labels=[r.folder===ungrouped?'':r.folder,...r.tags].filter(Boolean)
+   if(labels.length)add('small',labels.join(' · '))
    const gallery=add('div');gallery.className='gallery'
    images.forEach((f,i)=>{const img=media(isVideo(f)?'video':'img',f,gallery);if(isVideo(f))setupVideo(img,f);img.className='photo';img.alt=r.group+' '+(i+1);img.loading='lazy'})
    if(r.notes)add('p',r.notes)
    for(const note of r.entries||[]){add('small',note.at.toLocaleString('es-MX'));add('p',note.text)}
    for(const sound of sounds){const a=media('audio',sound);a.controls=true;a.preload='none'}
    if(r.parts.length){
-    const detail=add('details');add('summary','Ver origen de los hallazgos',detail)
-    for(const v of r.parts)add('p',describe(v),detail)
-    const undo=add('button','Deshacer unión');undo.className='light';undo.onclick=()=>review('undo',[r])
+    const detail=add('details');add('summary','Detalles de la unión',detail)
+    for(const v of [r,...r.parts])add('p',v.when.toLocaleString('es-MX')+(v.point?' · '+coord(v.point).map(n=>n.toFixed(5)).join(', '):''),detail)
+    const undo=add('button','Deshacer unión',detail);undo.className='light';undo.onclick=()=>review('undo',[r])
    }
-   add('button','Editar / agregar al hallazgo').onclick=()=>edit(r)
+   add('button','Editar y agregar archivos').onclick=()=>edit(r)
    if(r.point){
     const reuse=add('button','Nuevo hallazgo aquí')
     reuse.className='light'
@@ -192,7 +197,7 @@ function render(){
     }
     const links=markers.get(id)
     if(!links.querySelector('[data-id="'+r.key+'"]')){
-     const link=add('button',(r.title||r.group+' #'+r.key),links);link.dataset.id=r.key;link.onclick=()=>card.scrollIntoView()
+     const link=add('button',eventTitle(r),links);link.dataset.id=r.key;link.onclick=()=>card.scrollIntoView()
     }
     const b=add('button','Ver en mapa · '+r.point.source);b.className='light'
     b.onclick=()=>{map.setView(p,17);el('map').scrollIntoView()}
@@ -269,7 +274,7 @@ function combine(all){
  })
 }
 function describe(r){
- return (r.title||r.group+' #'+r.key)+' · '+r.when.toLocaleString('es-MX')+' · '+r.folder+' · '+(r.point?coord(r.point).map(v=>v.toFixed(5)).join(', '):'Sin ubicación')
+ return eventTitle(r)+' · '+r.when.toLocaleString('es-MX')+' · '+r.folder+' · '+(r.point?coord(r.point).map(v=>v.toFixed(5)).join(', '):'Sin ubicación')
 }
 function syncSelection(){
  for(const id of chosen)if(!rows.some(r=>r.key===id))chosen.delete(id)
@@ -330,4 +335,28 @@ function review(action,items){
   }
  }
  el('review').showModal()
+}
+
+function countText(n,label){return n?n+' '+label+(n===1?'':'s'):''}
+function eventTitle(r){return r.title||r.group}
+function renameEvent(r){
+ const box=el('renameBox'),input=el('newTitle')
+ input.value=eventTitle(r);el('renameError').textContent=''
+ el('cancelTitle').onclick=()=>box.close()
+ el('renameForm').onsubmit=e=>{
+  e.preventDefault()
+  const title=input.value.trim()
+  if(!title){el('renameError').textContent='Escribe un nombre.';return}
+  const tx=db.transaction('items','readwrite'),store=tx.objectStore('items'),q=store.get(r.key)
+  q.onsuccess=()=>{
+   if(!q.result||q.result.mergedInto){tx.abort();return}
+   store.put({...q.result,title},r.key)
+  }
+  tx.oncomplete=()=>{
+   if(editing===r.key)el('eventName').value=title
+   box.close();el('feedback').textContent='';draw()
+  }
+  tx.onabort=()=>el('renameError').textContent='No se pudo guardar. Recarga e intenta de nuevo.'
+ }
+ box.showModal();input.select()
 }
